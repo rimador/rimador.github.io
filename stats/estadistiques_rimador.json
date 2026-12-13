@@ -1,11 +1,19 @@
 {
-    "actualitzacio": "13/12/2026 00:45:31",
+    "actualitzacio": "14/12/2026 00:45:28",
     "setmana": {
-        "text_dies": "6/12 > 12/12",
+        "text_dies": "7/12 > 13/12",
         "top_10_paraules": [
             {
                 "paraula": "nadal",
                 "cerques": 19
+            },
+            {
+                "paraula": "casa",
+                "cerques": 6
+            },
+            {
+                "paraula": "alegria",
+                "cerques": 5
             },
             {
                 "paraula": "musical",
@@ -20,27 +28,19 @@
                 "cerques": 5
             },
             {
-                "paraula": "any",
-                "cerques": 4
-            },
-            {
-                "paraula": "es",
-                "cerques": 4
-            },
-            {
                 "paraula": "cel",
                 "cerques": 4
             },
             {
-                "paraula": "hivern",
+                "paraula": "pas",
                 "cerques": 4
             },
             {
-                "paraula": "casa",
+                "paraula": "llum",
                 "cerques": 4
             },
             {
-                "paraula": "foc",
+                "paraula": "any",
                 "cerques": 4
             }
         ],
@@ -57,10 +57,9 @@
             {
                 "paraula": "a",
                 "tipus": "r.consonant",
-                "cerques": 30,
+                "cerques": 31,
                 "dialectes": [
-                    "ca",
-                    "va"
+                    "ca"
                 ]
             },
             {
@@ -73,11 +72,39 @@
                 ]
             },
             {
+                "paraula": "en",
+                "tipus": "r.consonant",
+                "cerques": 20,
+                "dialectes": [
+                    "ca",
+                    "nw"
+                ]
+            },
+            {
+                "paraula": "iə",
+                "tipus": "r.consonant",
+                "cerques": 17,
+                "dialectes": [
+                    "ca",
+                    "ba"
+                ]
+            },
+            {
                 "paraula": "it",
                 "tipus": "r.consonant",
                 "cerques": 16,
                 "dialectes": [
-                    "ca"
+                    "ca",
+                    "ba"
+                ]
+            },
+            {
+                "paraula": "i",
+                "tipus": "r.consonant",
+                "cerques": 15,
+                "dialectes": [
+                    "ca",
+                    "va"
                 ]
             },
             {
@@ -89,33 +116,7 @@
                 ]
             },
             {
-                "paraula": "iə",
-                "tipus": "r.consonant",
-                "cerques": 15,
-                "dialectes": [
-                    "ca",
-                    "ba"
-                ]
-            },
-            {
-                "paraula": "en",
-                "tipus": "r.consonant",
-                "cerques": 14,
-                "dialectes": [
-                    "ca"
-                ]
-            },
-            {
-                "paraula": "i",
-                "tipus": "r.consonant",
-                "cerques": 13,
-                "dialectes": [
-                    "ca",
-                    "va"
-                ]
-            },
-            {
-                "paraula": "ɛt",
+                "paraula": "ons",
                 "tipus": "r.consonant",
                 "cerques": 12,
                 "dialectes": [
@@ -123,7 +124,7 @@
                 ]
             },
             {
-                "paraula": "eɾə",
+                "paraula": "an",
                 "tipus": "r.consonant",
                 "cerques": 11,
                 "dialectes": [
@@ -131,15 +132,15 @@
                 ]
             }
         ],
-        "total_cerques": 1463,
-        "paraules_cercades_uniques": 902,
-        "numero_usuaris": 255
+        "total_cerques": 1552,
+        "paraules_cercades_uniques": 956,
+        "numero_usuaris": 274
     },
     "sempre": {
         "top_10_paraules": [
             {
                 "paraula": "casa",
-                "cerques": 72
+                "cerques": 73
             },
             {
                 "paraula": "nadal",
@@ -155,7 +156,7 @@
             },
             {
                 "paraula": "sol",
-                "cerques": 43
+                "cerques": 44
             },
             {
                 "paraula": "vida",
@@ -163,7 +164,7 @@
             },
             {
                 "paraula": "tu",
-                "cerques": 40
+                "cerques": 41
             },
             {
                 "paraula": "hola",
@@ -171,10 +172,10 @@
             },
             {
                 "paraula": "cel",
-                "cerques": 34
+                "cerques": 35
             },
             {
-                "paraula": "fred",
+                "paraula": "món",
                 "cerques": 33
             }
         ],
@@ -182,7 +183,7 @@
             {
                 "paraula": "a",
                 "tipus": "r.consonant",
-                "cerques": 488,
+                "cerques": 490,
                 "dialectes": [
                     "ca",
                     "nw",
@@ -193,7 +194,7 @@
             {
                 "paraula": "o",
                 "tipus": "r.consonant",
-                "cerques": 441,
+                "cerques": 443,
                 "dialectes": [
                     "ca",
                     "nw",
@@ -226,7 +227,7 @@
             {
                 "paraula": "i",
                 "tipus": "r.consonant",
-                "cerques": 288,
+                "cerques": 290,
                 "dialectes": [
                     "ca",
                     "va",
@@ -236,7 +237,7 @@
             {
                 "paraula": "en",
                 "tipus": "r.consonant",
-                "cerques": 198,
+                "cerques": 204,
                 "dialectes": [
                     "ca",
                     "nw",
@@ -246,7 +247,7 @@
             {
                 "paraula": "an",
                 "tipus": "r.consonant",
-                "cerques": 197,
+                "cerques": 200,
                 "dialectes": [
                     "ca",
                     "nw",
@@ -257,7 +258,7 @@
             {
                 "paraula": "e",
                 "tipus": "r.consonant",
-                "cerques": 194,
+                "cerques": 195,
                 "dialectes": [
                     "ca",
                     "nw",
@@ -268,7 +269,7 @@
             {
                 "paraula": "ɔl",
                 "tipus": "r.consonant",
-                "cerques": 185,
+                "cerques": 186,
                 "dialectes": [
                     "ca",
                     "nw",
@@ -278,7 +279,7 @@
             {
                 "paraula": "it",
                 "tipus": "r.consonant",
-                "cerques": 183,
+                "cerques": 185,
                 "dialectes": [
                     "ca",
                     "nw",
@@ -287,17 +288,17 @@
                 ]
             }
         ],
-        "total_cerques": 23972,
-        "paraules_cercades_uniques": 8417,
-        "numero_usuaris": 2959,
+        "total_cerques": 24183,
+        "paraules_cercades_uniques": 8481,
+        "numero_usuaris": 2984,
         "recompte_tipus_rima": {
-            "r.consonant": 22214,
-            "r.assonant": 1758
+            "r.consonant": 22406,
+            "r.assonant": 1777
         },
         "top_10_naufragues": [
             {
                 "paraula": "música",
-                "cerques": 12,
+                "cerques": 13,
                 "dialectes": [
                     "ca",
                     "ba"
@@ -369,7 +370,7 @@
         "top_10_typos": [
             {
                 "paraula": "familia",
-                "cerques": 29
+                "cerques": 30
             },
             {
                 "paraula": "ar",
@@ -389,7 +390,7 @@
             },
             {
                 "paraula": "ent",
-                "cerques": 11
+                "cerques": 12
             },
             {
                 "paraula": "ana",
@@ -408,34 +409,34 @@
                 "cerques": 8
             }
         ],
-        "total_noms_propis": 323,
+        "total_noms_propis": 324,
         "recompte_num_sil": {
-            "0": 22331,
-            "2": 672,
-            "3": 509,
-            "1": 222,
+            "0": 22507,
+            "2": 694,
+            "3": 520,
+            "1": 224,
             "4": 145,
             "6": 66,
             "5": 27
         },
         "recompte_comenca_per": {
-            "indiferent": 23605,
-            "consonant": 239,
-            "vocal+h": 128
+            "indiferent": 23799,
+            "consonant": 251,
+            "vocal+h": 133
         },
         "recompte_incloure_np": {
-            "no": 23065,
-            "si": 907
+            "no": 23272,
+            "si": 911
         },
         "recompte_incloure_pl": {
-            "si": 23164,
-            "no": 808
+            "si": 23374,
+            "no": 809
         },
         "recompte_dialecte": {
-            "ca": 17907,
-            "va": 1396,
-            "ba": 956,
-            "nw": 147
+            "ca": 18065,
+            "va": 1437,
+            "ba": 966,
+            "nw": 149
         },
         "top_dies": {
             "top_cerques": [
@@ -498,11 +499,6 @@
     },
     "grafics": {
         "grafic_linia_diaria": [
-            {
-                "data": "13/11",
-                "cerques": 101,
-                "usuaris": 28
-            },
             {
                 "data": "14/11",
                 "cerques": 181,
@@ -647,20 +643,25 @@
                 "data": "12/12",
                 "cerques": 77,
                 "usuaris": 27
+            },
+            {
+                "data": "13/12",
+                "cerques": 211,
+                "usuaris": 45
             }
         ],
         "grafic_linia_hores": [
             {
                 "hora": "00:00",
-                "percentatge": 1.81
+                "percentatge": 1.8
             },
             {
                 "hora": "00:30",
-                "percentatge": 1.39
+                "percentatge": 1.38
             },
             {
                 "hora": "01:00",
-                "percentatge": 1.04
+                "percentatge": 1.03
             },
             {
                 "hora": "01:30",
@@ -672,7 +673,7 @@
             },
             {
                 "hora": "02:30",
-                "percentatge": 0.24
+                "percentatge": 0.25
             },
             {
                 "hora": "03:00",
@@ -696,7 +697,7 @@
             },
             {
                 "hora": "05:30",
-                "percentatge": 0.15
+                "percentatge": 0.16
             },
             {
                 "hora": "06:00",
@@ -704,7 +705,7 @@
             },
             {
                 "hora": "06:30",
-                "percentatge": 0.32
+                "percentatge": 0.31
             },
             {
                 "hora": "07:00",
@@ -716,7 +717,7 @@
             },
             {
                 "hora": "08:00",
-                "percentatge": 1.76
+                "percentatge": 1.74
             },
             {
                 "hora": "08:30",
@@ -724,71 +725,71 @@
             },
             {
                 "hora": "09:00",
-                "percentatge": 3.08
+                "percentatge": 3.07
             },
             {
                 "hora": "09:30",
-                "percentatge": 5.29
+                "percentatge": 5.26
             },
             {
                 "hora": "10:00",
-                "percentatge": 4.7
+                "percentatge": 4.67
             },
             {
                 "hora": "10:30",
-                "percentatge": 3.51
+                "percentatge": 3.57
             },
             {
                 "hora": "11:00",
-                "percentatge": 2.94
+                "percentatge": 2.93
             },
             {
                 "hora": "11:30",
-                "percentatge": 5.36
+                "percentatge": 5.33
             },
             {
                 "hora": "12:00",
-                "percentatge": 4.96
+                "percentatge": 4.97
             },
             {
                 "hora": "12:30",
-                "percentatge": 3.95
+                "percentatge": 3.96
             },
             {
                 "hora": "13:00",
-                "percentatge": 3.35
+                "percentatge": 3.36
             },
             {
                 "hora": "13:30",
-                "percentatge": 2.69
+                "percentatge": 2.7
             },
             {
                 "hora": "14:00",
-                "percentatge": 2.23
+                "percentatge": 2.24
             },
             {
                 "hora": "14:30",
-                "percentatge": 1.61
+                "percentatge": 1.6
             },
             {
                 "hora": "15:00",
-                "percentatge": 2.07
+                "percentatge": 2.06
             },
             {
                 "hora": "15:30",
-                "percentatge": 3.43
+                "percentatge": 3.4
             },
             {
                 "hora": "16:00",
-                "percentatge": 2.63
+                "percentatge": 2.65
             },
             {
                 "hora": "16:30",
-                "percentatge": 2.81
+                "percentatge": 2.8
             },
             {
                 "hora": "17:00",
-                "percentatge": 2.5
+                "percentatge": 2.51
             },
             {
                 "hora": "17:30",
@@ -796,27 +797,27 @@
             },
             {
                 "hora": "18:00",
-                "percentatge": 3.05
+                "percentatge": 3.06
             },
             {
                 "hora": "18:30",
-                "percentatge": 3.3
+                "percentatge": 3.27
             },
             {
                 "hora": "19:00",
-                "percentatge": 2.6
+                "percentatge": 2.61
             },
             {
                 "hora": "19:30",
-                "percentatge": 2.59
+                "percentatge": 2.63
             },
             {
                 "hora": "20:00",
-                "percentatge": 2.4
+                "percentatge": 2.39
             },
             {
                 "hora": "20:30",
-                "percentatge": 2.24
+                "percentatge": 2.26
             },
             {
                 "hora": "21:00",
@@ -824,23 +825,23 @@
             },
             {
                 "hora": "21:30",
-                "percentatge": 1.76
+                "percentatge": 1.77
             },
             {
                 "hora": "22:00",
-                "percentatge": 1.76
+                "percentatge": 1.77
             },
             {
                 "hora": "22:30",
-                "percentatge": 2.29
+                "percentatge": 2.31
             },
             {
                 "hora": "23:00",
-                "percentatge": 1.74
+                "percentatge": 1.79
             },
             {
                 "hora": "23:30",
-                "percentatge": 2.09
+                "percentatge": 2.07
             }
         ],
         "grafic_formatge_exit_assonant": [
@@ -850,18 +851,18 @@
             },
             {
                 "rima": "a",
-                "vegades": 119
+                "vegades": 120
             },
             {
                 "rima": "i",
                 "vegades": 85
             },
             {
-                "rima": "ɔ",
-                "vegades": 75
+                "rima": "o",
+                "vegades": 76
             },
             {
-                "rima": "o",
+                "rima": "ɔ",
                 "vegades": 75
             },
             {
@@ -882,7 +883,7 @@
             },
             {
                 "rima": "eə",
-                "vegades": 56
+                "vegades": 57
             },
             {
                 "rima": "u",
@@ -918,19 +919,27 @@
             },
             {
                 "rima": "ɛi",
-                "vegades": 17
+                "vegades": 18
+            },
+            {
+                "rima": "aa",
+                "vegades": 15
             },
             {
                 "rima": "ii",
                 "vegades": 14
             },
             {
-                "rima": "aa",
-                "vegades": 14
-            },
-            {
                 "rima": "uiə",
                 "vegades": 13
+            },
+            {
+                "rima": "ae",
+                "vegades": 13
+            },
+            {
+                "rima": "iiə",
+                "vegades": 12
             },
             {
                 "rima": "ɛiə",
@@ -941,15 +950,7 @@
                 "vegades": 12
             },
             {
-                "rima": "iiə",
-                "vegades": 11
-            },
-            {
                 "rima": "iu",
-                "vegades": 11
-            },
-            {
-                "rima": "ae",
                 "vegades": 11
             },
             {
@@ -965,16 +966,16 @@
                 "vegades": 8
             },
             {
+                "rima": "ɔiə",
+                "vegades": 8
+            },
+            {
                 "rima": "ou",
                 "vegades": 8
             },
             {
                 "rima": "ee",
                 "vegades": 8
-            },
-            {
-                "rima": "ɔiə",
-                "vegades": 7
             },
             {
                 "rima": "ea",
@@ -994,6 +995,10 @@
             },
             {
                 "rima": "ɔii",
+                "vegades": 5
+            },
+            {
+                "rima": "ie",
                 "vegades": 5
             },
             {
@@ -1017,10 +1022,6 @@
                 "vegades": 4
             },
             {
-                "rima": "ie",
-                "vegades": 4
-            },
-            {
                 "rima": "aəə",
                 "vegades": 3
             },
@@ -1030,6 +1031,10 @@
             },
             {
                 "rima": "uo",
+                "vegades": 3
+            },
+            {
+                "rima": "ei",
                 "vegades": 3
             },
             {
@@ -1062,10 +1067,6 @@
             },
             {
                 "rima": "ɛo",
-                "vegades": 2
-            },
-            {
-                "rima": "ei",
                 "vegades": 2
             },
             {
@@ -1156,11 +1157,11 @@
         "grafic_formatge_exit_consonant": [
             {
                 "rima": "a",
-                "vegades": 488
+                "vegades": 490
             },
             {
                 "rima": "o",
-                "vegades": 441
+                "vegades": 443
             },
             {
                 "rima": "at",
@@ -1172,35 +1173,35 @@
             },
             {
                 "rima": "i",
-                "vegades": 288
+                "vegades": 290
             },
             {
                 "rima": "en",
-                "vegades": 198
+                "vegades": 204
             },
             {
                 "rima": "an",
-                "vegades": 197
+                "vegades": 200
             },
             {
                 "rima": "e",
-                "vegades": 194
+                "vegades": 195
             },
             {
                 "rima": "ɔl",
-                "vegades": 185
+                "vegades": 186
             },
             {
                 "rima": "it",
-                "vegades": 183
+                "vegades": 185
             },
             {
                 "rima": "iə",
-                "vegades": 176
+                "vegades": 178
             },
             {
                 "rima": "ɛt",
-                "vegades": 144
+                "vegades": 145
             },
             {
                 "rima": "eɾə",
@@ -1208,7 +1209,7 @@
             },
             {
                 "rima": "aðə",
-                "vegades": 128
+                "vegades": 129
             },
             {
                 "rima": "es",
@@ -1216,23 +1217,23 @@
             },
             {
                 "rima": "os",
-                "vegades": 114
+                "vegades": 116
             },
             {
                 "rima": "ons",
-                "vegades": 99
+                "vegades": 103
+            },
+            {
+                "rima": "eʎ",
+                "vegades": 93
             },
             {
                 "rima": "or",
                 "vegades": 93
             },
             {
-                "rima": "eʎ",
-                "vegades": 91
-            },
-            {
                 "rima": "ɛl",
-                "vegades": 91
+                "vegades": 92
             },
             {
                 "rima": "ɔlə",
@@ -1248,7 +1249,7 @@
             },
             {
                 "rima": "ut",
-                "vegades": 84
+                "vegades": 85
             },
             {
                 "rima": "ɔr",
@@ -1256,14 +1257,14 @@
             },
             {
                 "rima": "u",
-                "vegades": 80
-            },
-            {
-                "rima": "ɛtə",
-                "vegades": 80
+                "vegades": 81
             },
             {
                 "rima": "ans",
+                "vegades": 81
+            },
+            {
+                "rima": "ɛtə",
                 "vegades": 80
             },
             {
@@ -1275,12 +1276,12 @@
                 "vegades": 79
             },
             {
-                "rima": "ɔk",
-                "vegades": 77
+                "rima": "as",
+                "vegades": 78
             },
             {
-                "rima": "as",
-                "vegades": 76
+                "rima": "ɔk",
+                "vegades": 77
             },
             {
                 "rima": "ɔ",
@@ -1288,11 +1289,11 @@
             },
             {
                 "rima": "is",
-                "vegades": 74
+                "vegades": 75
             },
             {
                 "rima": "asə",
-                "vegades": 73
+                "vegades": 74
             },
             {
                 "rima": "ats",
@@ -1308,18 +1309,26 @@
             },
             {
                 "rima": "ɛs",
-                "vegades": 68
+                "vegades": 69
             },
             {
                 "rima": "iw",
-                "vegades": 65
+                "vegades": 66
             },
             {
                 "rima": "aw",
-                "vegades": 64
+                "vegades": 65
             },
             {
                 "rima": "ɛzə",
+                "vegades": 65
+            },
+            {
+                "rima": "aɲə",
+                "vegades": 63
+            },
+            {
+                "rima": "on",
                 "vegades": 63
             },
             {
@@ -1327,28 +1336,32 @@
                 "vegades": 63
             },
             {
-                "rima": "aɲə",
-                "vegades": 62
-            },
-            {
-                "rima": "on",
-                "vegades": 62
-            },
-            {
                 "rima": "ik",
                 "vegades": 62
             },
             {
                 "rima": "ɛw",
-                "vegades": 59
+                "vegades": 60
             },
             {
                 "rima": "ar",
-                "vegades": 57
+                "vegades": 58
             },
             {
                 "rima": "ɛ",
                 "vegades": 57
+            },
+            {
+                "rima": "als",
+                "vegades": 57
+            },
+            {
+                "rima": "aʎ",
+                "vegades": 56
+            },
+            {
+                "rima": "aɾə",
+                "vegades": 56
             },
             {
                 "rima": "ɛnə",
@@ -1359,23 +1372,11 @@
                 "vegades": 55
             },
             {
-                "rima": "aʎ",
-                "vegades": 55
-            },
-            {
-                "rima": "aɾə",
-                "vegades": 55
-            },
-            {
-                "rima": "als",
+                "rima": "um",
                 "vegades": 55
             },
             {
                 "rima": "ap",
-                "vegades": 54
-            },
-            {
-                "rima": "um",
                 "vegades": 54
             },
             {
@@ -1392,14 +1393,14 @@
             },
             {
                 "rima": "ɔt",
-                "vegades": 51
-            },
-            {
-                "rima": "estə",
-                "vegades": 51
+                "vegades": 52
             },
             {
                 "rima": "atə",
+                "vegades": 52
+            },
+            {
+                "rima": "estə",
                 "vegades": 51
             },
             {
@@ -1412,6 +1413,10 @@
             },
             {
                 "rima": "ens",
+                "vegades": 49
+            },
+            {
+                "rima": "eʎə",
                 "vegades": 48
             },
             {
@@ -1419,7 +1424,11 @@
                 "vegades": 48
             },
             {
-                "rima": "eʎə",
+                "rima": "aɲ",
+                "vegades": 47
+            },
+            {
+                "rima": "un",
                 "vegades": 47
             },
             {
@@ -1427,15 +1436,7 @@
                 "vegades": 47
             },
             {
-                "rima": "aɲ",
-                "vegades": 46
-            },
-            {
                 "rima": "akə",
-                "vegades": 46
-            },
-            {
-                "rima": "un",
                 "vegades": 46
             },
             {
@@ -1455,6 +1456,10 @@
                 "vegades": 41
             },
             {
+                "rima": "et",
+                "vegades": 41
+            },
+            {
                 "rima": "iβə",
                 "vegades": 40
             },
@@ -1463,11 +1468,11 @@
                 "vegades": 40
             },
             {
-                "rima": "am",
+                "rima": "il",
                 "vegades": 40
             },
             {
-                "rima": "et",
+                "rima": "am",
                 "vegades": 40
             },
             {
@@ -1476,10 +1481,6 @@
             },
             {
                 "rima": "its",
-                "vegades": 39
-            },
-            {
-                "rima": "il",
                 "vegades": 39
             },
             {
@@ -1503,6 +1504,14 @@
                 "vegades": 37
             },
             {
+                "rima": "uðə",
+                "vegades": 37
+            },
+            {
+                "rima": "ansə",
+                "vegades": 36
+            },
+            {
                 "rima": "ozə",
                 "vegades": 36
             },
@@ -1511,15 +1520,11 @@
                 "vegades": 36
             },
             {
-                "rima": "uðə",
-                "vegades": 35
-            },
-            {
                 "rima": "ɔzə",
                 "vegades": 34
             },
             {
-                "rima": "ansə",
+                "rima": "istə",
                 "vegades": 34
             },
             {
@@ -1535,31 +1540,35 @@
                 "vegades": 33
             },
             {
-                "rima": "istə",
+                "rima": "entə",
                 "vegades": 33
+            },
+            {
+                "rima": "aʎə",
+                "vegades": 32
             },
             {
                 "rima": "awlə",
                 "vegades": 32
             },
             {
-                "rima": "entə",
+                "rima": "uns",
                 "vegades": 32
             },
             {
-                "rima": "aʎə",
-                "vegades": 31
+                "rima": "iʎə",
+                "vegades": 32
+            },
+            {
+                "rima": "iliə",
+                "vegades": 32
+            },
+            {
+                "rima": "aðəs",
+                "vegades": 32
             },
             {
                 "rima": "ems",
-                "vegades": 31
-            },
-            {
-                "rima": "uns",
-                "vegades": 31
-            },
-            {
-                "rima": "iʎə",
                 "vegades": 31
             },
             {
@@ -1571,16 +1580,8 @@
                 "vegades": 31
             },
             {
-                "rima": "iliə",
-                "vegades": 31
-            },
-            {
-                "rima": "aðəs",
-                "vegades": 31
-            },
-            {
                 "rima": "uʃə",
-                "vegades": 30
+                "vegades": 31
             },
             {
                 "rima": "ɛrt",
@@ -1599,11 +1600,19 @@
                 "vegades": 28
             },
             {
+                "rima": "ɛrs",
+                "vegades": 28
+            },
+            {
                 "rima": "ɔtə",
                 "vegades": 28
             },
             {
                 "rima": "ot",
+                "vegades": 28
+            },
+            {
+                "rima": "art",
                 "vegades": 28
             },
             {
@@ -1623,19 +1632,11 @@
                 "vegades": 27
             },
             {
-                "rima": "ɛrs",
-                "vegades": 27
-            },
-            {
                 "rima": "iwɾə",
                 "vegades": 27
             },
             {
                 "rima": "altɾəs",
-                "vegades": 27
-            },
-            {
-                "rima": "art",
                 "vegades": 27
             },
             {
@@ -1651,7 +1652,15 @@
                 "vegades": 27
             },
             {
+                "rima": "abblə",
+                "vegades": 26
+            },
+            {
                 "rima": "ɔls",
+                "vegades": 26
+            },
+            {
+                "rima": "eɾəs",
                 "vegades": 26
             },
             {
@@ -1667,10 +1676,6 @@
                 "vegades": 26
             },
             {
-                "rima": "abblə",
-                "vegades": 25
-            },
-            {
                 "rima": "imə",
                 "vegades": 25
             },
@@ -1680,10 +1685,6 @@
             },
             {
                 "rima": "eʎs",
-                "vegades": 25
-            },
-            {
-                "rima": "eɾəs",
                 "vegades": 25
             },
             {
@@ -1727,6 +1728,10 @@
                 "vegades": 23
             },
             {
+                "rima": "ɛn",
+                "vegades": 23
+            },
+            {
                 "rima": "om",
                 "vegades": 23
             },
@@ -1735,19 +1740,23 @@
                 "vegades": 23
             },
             {
+                "rima": "ars",
+                "vegades": 23
+            },
+            {
                 "rima": "alə",
                 "vegades": 23
+            },
+            {
+                "rima": "uʎs",
+                "vegades": 22
             },
             {
                 "rima": "ɛrtə",
                 "vegades": 22
             },
             {
-                "rima": "ɛn",
-                "vegades": 22
-            },
-            {
-                "rima": "ars",
+                "rima": "uʎ",
                 "vegades": 22
             },
             {
@@ -1771,11 +1780,11 @@
                 "vegades": 21
             },
             {
-                "rima": "uʎ",
+                "rima": "ɔβə",
                 "vegades": 21
             },
             {
-                "rima": "ɔβə",
+                "rima": "iɣə",
                 "vegades": 21
             },
             {
@@ -1795,11 +1804,19 @@
                 "vegades": 20
             },
             {
-                "rima": "uʎs",
+                "rima": "ɔɾi",
+                "vegades": 20
+            },
+            {
+                "rima": "ɔkə",
                 "vegades": 20
             },
             {
                 "rima": "ɛns",
+                "vegades": 20
+            },
+            {
+                "rima": "ɔɣə",
                 "vegades": 20
             },
             {
@@ -1827,10 +1844,6 @@
                 "vegades": 20
             },
             {
-                "rima": "iɣə",
-                "vegades": 20
-            },
-            {
                 "rima": "uk",
                 "vegades": 20
             },
@@ -1839,15 +1852,7 @@
                 "vegades": 19
             },
             {
-                "rima": "ɔɾi",
-                "vegades": 19
-            },
-            {
-                "rima": "ɔkə",
-                "vegades": 19
-            },
-            {
-                "rima": "ɔɣə",
+                "rima": "uɲ",
                 "vegades": 19
             },
             {
@@ -1899,8 +1904,8 @@
                 "vegades": 19
             },
             {
-                "rima": "uɲ",
-                "vegades": 18
+                "rima": "ɛmə",
+                "vegades": 19
             },
             {
                 "rima": "ɛwɾə",
@@ -1911,11 +1916,15 @@
                 "vegades": 18
             },
             {
-                "rima": "iɣəs",
+                "rima": "arðə",
                 "vegades": 18
             },
             {
-                "rima": "ɛmə",
+                "rima": "ark",
+                "vegades": 18
+            },
+            {
+                "rima": "iɣəs",
                 "vegades": 18
             },
             {
@@ -1928,6 +1937,10 @@
             },
             {
                 "rima": "iws",
+                "vegades": 17
+            },
+            {
+                "rima": "ektə",
                 "vegades": 17
             },
             {
@@ -1959,14 +1972,6 @@
                 "vegades": 17
             },
             {
-                "rima": "arðə",
-                "vegades": 17
-            },
-            {
-                "rima": "ark",
-                "vegades": 17
-            },
-            {
                 "rima": "ums",
                 "vegades": 17
             },
@@ -1983,10 +1988,6 @@
                 "vegades": 16
             },
             {
-                "rima": "ektə",
-                "vegades": 16
-            },
-            {
                 "rima": "estɾə",
                 "vegades": 16
             },
@@ -2000,6 +2001,10 @@
             },
             {
                 "rima": "eʃə",
+                "vegades": 16
+            },
+            {
+                "rima": "estəs",
                 "vegades": 16
             },
             {
@@ -2071,15 +2076,23 @@
                 "vegades": 15
             },
             {
+                "rima": "uʎə",
+                "vegades": 15
+            },
+            {
                 "rima": "ansiə",
                 "vegades": 15
             },
             {
-                "rima": "estəs",
+                "rima": "ɛnsi",
                 "vegades": 15
             },
             {
                 "rima": "ol",
+                "vegades": 15
+            },
+            {
+                "rima": "ɔj",
                 "vegades": 15
             },
             {
@@ -2099,6 +2112,10 @@
                 "vegades": 15
             },
             {
+                "rima": "ɛskə",
+                "vegades": 14
+            },
+            {
                 "rima": "ust",
                 "vegades": 14
             },
@@ -2107,19 +2124,15 @@
                 "vegades": 14
             },
             {
-                "rima": "uʎə",
-                "vegades": 14
-            },
-            {
                 "rima": "endə",
                 "vegades": 14
             },
             {
-                "rima": "ɛnəs",
+                "rima": "aʎs",
                 "vegades": 14
             },
             {
-                "rima": "ɛnsi",
+                "rima": "ɛnəs",
                 "vegades": 14
             },
             {
@@ -2135,15 +2148,15 @@
                 "vegades": 14
             },
             {
+                "rima": "aŋkəs",
+                "vegades": 14
+            },
+            {
                 "rima": "ɔrsə",
                 "vegades": 14
             },
             {
                 "rima": "andə",
-                "vegades": 14
-            },
-            {
-                "rima": "ɔj",
                 "vegades": 14
             },
             {
@@ -2199,15 +2212,7 @@
                 "vegades": 13
             },
             {
-                "rima": "ɛskə",
-                "vegades": 13
-            },
-            {
                 "rima": "almə",
-                "vegades": 13
-            },
-            {
-                "rima": "aʎs",
                 "vegades": 13
             },
             {
@@ -2239,10 +2244,6 @@
                 "vegades": 13
             },
             {
-                "rima": "aŋkəs",
-                "vegades": 13
-            },
-            {
                 "rima": "ul",
                 "vegades": 13
             },
@@ -2260,6 +2261,10 @@
             },
             {
                 "rima": "aklə",
+                "vegades": 13
+            },
+            {
+                "rima": "uzikə",
                 "vegades": 13
             },
             {
@@ -2311,7 +2316,15 @@
                 "vegades": 12
             },
             {
+                "rima": "eə",
+                "vegades": 12
+            },
+            {
                 "rima": "aŋkə",
+                "vegades": 12
+            },
+            {
+                "rima": "ɛʎ",
                 "vegades": 12
             },
             {
@@ -2336,10 +2349,6 @@
             },
             {
                 "rima": "atəs",
-                "vegades": 12
-            },
-            {
-                "rima": "uzikə",
                 "vegades": 12
             },
             {
@@ -2387,15 +2396,11 @@
                 "vegades": 11
             },
             {
-                "rima": "eə",
-                "vegades": 11
-            },
-            {
-                "rima": "ɛʎ",
-                "vegades": 11
-            },
-            {
                 "rima": "embɾə",
+                "vegades": 11
+            },
+            {
+                "rima": "empɾə",
                 "vegades": 11
             },
             {
@@ -2435,6 +2440,14 @@
                 "vegades": 10
             },
             {
+                "rima": "ɛɣə",
+                "vegades": 10
+            },
+            {
+                "rima": "anu",
+                "vegades": 10
+            },
+            {
                 "rima": "urt",
                 "vegades": 10
             },
@@ -2471,10 +2484,6 @@
                 "vegades": 10
             },
             {
-                "rima": "empɾə",
-                "vegades": 10
-            },
-            {
                 "rima": "ɔws",
                 "vegades": 10
             },
@@ -2500,6 +2509,10 @@
             },
             {
                 "rima": "oβə",
+                "vegades": 10
+            },
+            {
+                "rima": "ɔnəs",
                 "vegades": 10
             },
             {
@@ -2548,14 +2561,6 @@
             },
             {
                 "rima": "azəs",
-                "vegades": 9
-            },
-            {
-                "rima": "ɛɣə",
-                "vegades": 9
-            },
-            {
-                "rima": "anu",
                 "vegades": 9
             },
             {
@@ -2615,10 +2620,6 @@
                 "vegades": 9
             },
             {
-                "rima": "ɔnəs",
-                "vegades": 9
-            },
-            {
                 "rima": "itəs",
                 "vegades": 9
             },
@@ -2652,6 +2653,14 @@
             },
             {
                 "rima": "ɔɾt",
+                "vegades": 9
+            },
+            {
+                "rima": "ifəɾəs",
+                "vegades": 9
+            },
+            {
+                "rima": "ɔltə",
                 "vegades": 9
             },
             {
@@ -2751,6 +2760,10 @@
                 "vegades": 8
             },
             {
+                "rima": "oskə",
+                "vegades": 8
+            },
+            {
                 "rima": "ɔjs",
                 "vegades": 8
             },
@@ -2803,15 +2816,11 @@
                 "vegades": 8
             },
             {
-                "rima": "ifəɾəs",
+                "rima": "eks",
                 "vegades": 8
             },
             {
                 "rima": "ɛɾik",
-                "vegades": 8
-            },
-            {
-                "rima": "ɔltə",
                 "vegades": 8
             },
             {
@@ -2848,6 +2857,10 @@
             },
             {
                 "rima": "ews",
+                "vegades": 7
+            },
+            {
+                "rima": "est",
                 "vegades": 7
             },
             {
@@ -2924,10 +2937,6 @@
             },
             {
                 "rima": "ɛrnə",
-                "vegades": 7
-            },
-            {
-                "rima": "oskə",
                 "vegades": 7
             },
             {
@@ -3027,11 +3036,11 @@
                 "vegades": 7
             },
             {
-                "rima": "ɔmbi",
+                "rima": "aʎa",
                 "vegades": 7
             },
             {
-                "rima": "eks",
+                "rima": "ɔmbi",
                 "vegades": 7
             },
             {
@@ -3059,6 +3068,10 @@
                 "vegades": 6
             },
             {
+                "rima": "ɔʎəs",
+                "vegades": 6
+            },
+            {
                 "rima": "enʒə",
                 "vegades": 6
             },
@@ -3071,11 +3084,11 @@
                 "vegades": 6
             },
             {
-                "rima": "est",
+                "rima": "ost",
                 "vegades": 6
             },
             {
-                "rima": "ost",
+                "rima": "aði",
                 "vegades": 6
             },
             {
@@ -3104,6 +3117,10 @@
             },
             {
                 "rima": "awmə",
+                "vegades": 6
+            },
+            {
+                "rima": "altəs",
                 "vegades": 6
             },
             {
@@ -3219,6 +3236,10 @@
                 "vegades": 6
             },
             {
+                "rima": "iɾi",
+                "vegades": 6
+            },
+            {
                 "rima": "ɔjəs",
                 "vegades": 6
             },
@@ -3251,6 +3272,10 @@
                 "vegades": 6
             },
             {
+                "rima": "ɛllə",
+                "vegades": 6
+            },
+            {
                 "rima": "ɛʃə",
                 "vegades": 6
             },
@@ -3263,11 +3288,19 @@
                 "vegades": 6
             },
             {
+                "rima": "untəs",
+                "vegades": 6
+            },
+            {
                 "rima": "isus",
                 "vegades": 6
             },
             {
                 "rima": "eβɾə",
+                "vegades": 6
+            },
+            {
+                "rima": "orn",
                 "vegades": 6
             },
             {
@@ -3339,10 +3372,6 @@
                 "vegades": 5
             },
             {
-                "rima": "ɔʎəs",
-                "vegades": 5
-            },
-            {
                 "rima": "oʎs",
                 "vegades": 5
             },
@@ -3356,10 +3385,6 @@
             },
             {
                 "rima": "iʃ",
-                "vegades": 5
-            },
-            {
-                "rima": "aði",
                 "vegades": 5
             },
             {
@@ -3412,10 +3437,6 @@
             },
             {
                 "rima": "ɛʒi",
-                "vegades": 5
-            },
-            {
-                "rima": "altəs",
                 "vegades": 5
             },
             {
@@ -3475,6 +3496,10 @@
                 "vegades": 5
             },
             {
+                "rima": "aptə",
+                "vegades": 5
+            },
+            {
                 "rima": "ɛɾit",
                 "vegades": 5
             },
@@ -3519,6 +3544,10 @@
                 "vegades": 5
             },
             {
+                "rima": "ɔmikəs",
+                "vegades": 5
+            },
+            {
                 "rima": "ujðəs",
                 "vegades": 5
             },
@@ -3547,10 +3576,6 @@
                 "vegades": 5
             },
             {
-                "rima": "iɾi",
-                "vegades": 5
-            },
-            {
                 "rima": "iɾ",
                 "vegades": 5
             },
@@ -3560,14 +3585,6 @@
             },
             {
                 "rima": "ətə",
-                "vegades": 5
-            },
-            {
-                "rima": "ɛllə",
-                "vegades": 5
-            },
-            {
-                "rima": "untəs",
                 "vegades": 5
             },
             {
@@ -3591,10 +3608,6 @@
                 "vegades": 5
             },
             {
-                "rima": "orn",
-                "vegades": 5
-            },
-            {
                 "rima": "ɛrəs",
                 "vegades": 5
             },
@@ -3612,10 +3625,6 @@
             },
             {
                 "rima": "ɛɾn",
-                "vegades": 5
-            },
-            {
-                "rima": "aʎa",
                 "vegades": 5
             },
             {
@@ -3640,6 +3649,10 @@
             },
             {
                 "rima": "ansiəs",
+                "vegades": 5
+            },
+            {
+                "rima": "ɛtiks",
                 "vegades": 5
             },
             {
@@ -3739,6 +3752,10 @@
                 "vegades": 4
             },
             {
+                "rima": "usiə",
+                "vegades": 4
+            },
+            {
                 "rima": "uŋɡlə",
                 "vegades": 4
             },
@@ -3803,10 +3820,6 @@
                 "vegades": 4
             },
             {
-                "rima": "aptə",
-                "vegades": 4
-            },
-            {
                 "rima": "aku",
                 "vegades": 4
             },
@@ -3836,10 +3849,6 @@
             },
             {
                 "rima": "ɔfil",
-                "vegades": 4
-            },
-            {
-                "rima": "ɔmikəs",
                 "vegades": 4
             },
             {
@@ -3963,6 +3972,10 @@
                 "vegades": 4
             },
             {
+                "rima": "aða",
+                "vegades": 4
+            },
+            {
                 "rima": "imiəs",
                 "vegades": 4
             },
@@ -4047,6 +4060,10 @@
                 "vegades": 4
             },
             {
+                "rima": "orməs",
+                "vegades": 4
+            },
+            {
                 "rima": "atu",
                 "vegades": 4
             },
@@ -4067,6 +4084,10 @@
                 "vegades": 4
             },
             {
+                "rima": "aza",
+                "vegades": 4
+            },
+            {
                 "rima": "ɔnstɾəs",
                 "vegades": 4
             },
@@ -4083,11 +4104,19 @@
                 "vegades": 4
             },
             {
+                "rima": "etʃə",
+                "vegades": 4
+            },
+            {
                 "rima": "oku",
                 "vegades": 4
             },
             {
                 "rima": "aɾk",
+                "vegades": 4
+            },
+            {
+                "rima": "ies",
                 "vegades": 4
             },
             {
@@ -4192,10 +4221,6 @@
             },
             {
                 "rima": "uɾik",
-                "vegades": 3
-            },
-            {
-                "rima": "usiə",
                 "vegades": 3
             },
             {
@@ -4451,6 +4476,10 @@
                 "vegades": 3
             },
             {
+                "rima": "ɛtəls",
+                "vegades": 3
+            },
+            {
                 "rima": "iɾus",
                 "vegades": 3
             },
@@ -4476,10 +4505,6 @@
             },
             {
                 "rima": "emnə",
-                "vegades": 3
-            },
-            {
-                "rima": "aða",
                 "vegades": 3
             },
             {
@@ -4603,15 +4628,11 @@
                 "vegades": 3
             },
             {
-                "rima": "orməs",
+                "rima": "ana",
                 "vegades": 3
             },
             {
                 "rima": "ili",
-                "vegades": 3
-            },
-            {
-                "rima": "aza",
                 "vegades": 3
             },
             {
@@ -4671,10 +4692,6 @@
                 "vegades": 3
             },
             {
-                "rima": "etʃə",
-                "vegades": 3
-            },
-            {
                 "rima": "ɔjkəs",
                 "vegades": 3
             },
@@ -4688,6 +4705,10 @@
             },
             {
                 "rima": "ujðə",
+                "vegades": 3
+            },
+            {
+                "rima": "eps",
                 "vegades": 3
             },
             {
@@ -4732,10 +4753,6 @@
             },
             {
                 "rima": "oksə",
-                "vegades": 3
-            },
-            {
-                "rima": "ɛtiks",
                 "vegades": 3
             },
             {
@@ -5259,10 +5276,6 @@
                 "vegades": 2
             },
             {
-                "rima": "ɛtəls",
-                "vegades": 2
-            },
-            {
                 "rima": "ɔrni",
                 "vegades": 2
             },
@@ -5587,6 +5600,10 @@
                 "vegades": 2
             },
             {
+                "rima": "istikəs",
+                "vegades": 2
+            },
+            {
                 "rima": "ɔna",
                 "vegades": 2
             },
@@ -5655,11 +5672,11 @@
                 "vegades": 2
             },
             {
-                "rima": "ala",
+                "rima": "ata",
                 "vegades": 2
             },
             {
-                "rima": "ana",
+                "rima": "ala",
                 "vegades": 2
             },
             {
@@ -5871,10 +5888,6 @@
                 "vegades": 2
             },
             {
-                "rima": "eps",
-                "vegades": 2
-            },
-            {
                 "rima": "ɛskus",
                 "vegades": 2
             },
@@ -5895,6 +5908,10 @@
                 "vegades": 2
             },
             {
+                "rima": "ema",
+                "vegades": 2
+            },
+            {
                 "rima": "ɔɾts",
                 "vegades": 2
             },
@@ -5904,6 +5921,10 @@
             },
             {
                 "rima": "emən",
+                "vegades": 2
+            },
+            {
+                "rima": "ort",
                 "vegades": 2
             },
             {
@@ -5923,7 +5944,7 @@
                 "vegades": 2
             },
             {
-                "rima": "ies",
+                "rima": "aja",
                 "vegades": 2
             },
             {
@@ -6059,6 +6080,10 @@
                 "vegades": 2
             },
             {
+                "rima": "asa",
+                "vegades": 2
+            },
+            {
                 "rima": "ultimə",
                 "vegades": 2
             },
@@ -6075,7 +6100,15 @@
                 "vegades": 2
             },
             {
+                "rima": "askəɾə",
+                "vegades": 2
+            },
+            {
                 "rima": "arn",
+                "vegades": 2
+            },
+            {
+                "rima": "etʃəs",
                 "vegades": 2
             },
             {
@@ -6107,6 +6140,10 @@
                 "vegades": 2
             },
             {
+                "rima": "ɔɾsə",
+                "vegades": 2
+            },
+            {
                 "rima": "aɲi",
                 "vegades": 2
             },
@@ -6128,6 +6165,10 @@
             },
             {
                 "rima": "ɛŋs",
+                "vegades": 2
+            },
+            {
+                "rima": "ensi",
                 "vegades": 2
             },
             {
@@ -7667,10 +7708,6 @@
                 "vegades": 1
             },
             {
-                "rima": "istikəs",
-                "vegades": 1
-            },
-            {
                 "rima": "adləs",
                 "vegades": 1
             },
@@ -7824,10 +7861,6 @@
             },
             {
                 "rima": "əniə",
-                "vegades": 1
-            },
-            {
-                "rima": "ata",
                 "vegades": 1
             },
             {
@@ -8331,10 +8364,6 @@
                 "vegades": 1
             },
             {
-                "rima": "ema",
-                "vegades": 1
-            },
-            {
                 "rima": "ombɾa",
                 "vegades": 1
             },
@@ -8403,10 +8432,6 @@
                 "vegades": 1
             },
             {
-                "rima": "ort",
-                "vegades": 1
-            },
-            {
                 "rima": "ɔnus",
                 "vegades": 1
             },
@@ -8444,10 +8469,6 @@
             },
             {
                 "rima": "ɔləj",
-                "vegades": 1
-            },
-            {
-                "rima": "aja",
                 "vegades": 1
             },
             {
@@ -8923,10 +8944,6 @@
                 "vegades": 1
             },
             {
-                "rima": "asa",
-                "vegades": 1
-            },
-            {
                 "rima": "iniks",
                 "vegades": 1
             },
@@ -9203,10 +9220,6 @@
                 "vegades": 1
             },
             {
-                "rima": "askəɾə",
-                "vegades": 1
-            },
-            {
                 "rima": "izos",
                 "vegades": 1
             },
@@ -9232,10 +9245,6 @@
             },
             {
                 "rima": "esər",
-                "vegades": 1
-            },
-            {
-                "rima": "etʃəs",
                 "vegades": 1
             },
             {
@@ -9412,10 +9421,6 @@
             },
             {
                 "rima": "oŋka",
-                "vegades": 1
-            },
-            {
-                "rima": "ɔɾsə",
                 "vegades": 1
             },
             {
@@ -9667,10 +9672,6 @@
                 "vegades": 1
             },
             {
-                "rima": "ensi",
-                "vegades": 1
-            },
-            {
                 "rima": "awstɾə",
                 "vegades": 1
             },
@@ -9809,6 +9810,50 @@
             {
                 "rima": "iməɾə",
                 "vegades": 1
+            },
+            {
+                "rima": "əstə",
+                "vegades": 1
+            },
+            {
+                "rima": "aɾsa",
+                "vegades": 1
+            },
+            {
+                "rima": "aɣa",
+                "vegades": 1
+            },
+            {
+                "rima": "ama",
+                "vegades": 1
+            },
+            {
+                "rima": "akinsən",
+                "vegades": 1
+            },
+            {
+                "rima": "alma",
+                "vegades": 1
+            },
+            {
+                "rima": "ɔkɾitə",
+                "vegades": 1
+            },
+            {
+                "rima": "istes",
+                "vegades": 1
+            },
+            {
+                "rima": "owɾe",
+                "vegades": 1
+            },
+            {
+                "rima": "ujʃa",
+                "vegades": 1
+            },
+            {
+                "rima": "ɛrnən",
+                "vegades": 1
             }
         ]
     },
@@ -9945,13 +9990,14 @@
             "09/12",
             "10/12",
             "11/12",
-            "12/12"
+            "12/12",
+            "13/12"
         ],
         "dialectes": {
             "ca": {
-                "cerques": 21473,
+                "cerques": 21631,
                 "paraules": {
-                    "fet": 7889,
+                    "fet": 7943,
                     "total": 533291,
                     "evolucio": [
                         56,
@@ -10085,11 +10131,12 @@
                         7761,
                         7819,
                         7873,
-                        7889
+                        7889,
+                        7943
                     ]
                 },
                 "lemes": {
-                    "fet": 7063,
+                    "fet": 7104,
                     "total": 89721,
                     "evolucio": [
                         65,
@@ -10223,11 +10270,12 @@
                         6968,
                         7010,
                         7050,
-                        7063
+                        7063,
+                        7104
                     ]
                 },
                 "rimes_consonants": {
-                    "fet": 1648,
+                    "fet": 1650,
                     "total": 6553,
                     "evolucio": [
                         46,
@@ -10361,7 +10409,8 @@
                         1625,
                         1634,
                         1645,
-                        1648
+                        1648,
+                        1650
                     ]
                 },
                 "rimes_assonants": {
@@ -10499,11 +10548,12 @@
                         52,
                         52,
                         52,
+                        52,
                         52
                     ]
                 },
                 "naufragues": {
-                    "fet": 130,
+                    "fet": 132,
                     "total": 4010,
                     "evolucio": [
                         1,
@@ -10637,11 +10687,12 @@
                         127,
                         127,
                         130,
-                        130
+                        130,
+                        132
                     ]
                 },
                 "abast": {
-                    "fet": 445439,
+                    "fet": 445465,
                     "total": 536546,
                     "evolucio": [
                         106739,
@@ -10775,14 +10826,15 @@
                         445084,
                         445269,
                         445410,
-                        445439
+                        445439,
+                        445465
                     ]
                 }
             },
             "nw": {
-                "cerques": 147,
+                "cerques": 149,
                 "paraules": {
-                    "fet": 101,
+                    "fet": 103,
                     "total": 533291,
                     "evolucio": [
                         0,
@@ -10916,11 +10968,12 @@
                         101,
                         101,
                         101,
-                        101
+                        101,
+                        103
                     ]
                 },
                 "lemes": {
-                    "fet": 119,
+                    "fet": 122,
                     "total": 89721,
                     "evolucio": [
                         0,
@@ -11054,11 +11107,12 @@
                         119,
                         119,
                         119,
-                        119
+                        119,
+                        122
                     ]
                 },
                 "rimes_consonants": {
-                    "fet": 80,
+                    "fet": 81,
                     "total": 6640,
                     "evolucio": [
                         0,
@@ -11192,7 +11246,8 @@
                         80,
                         80,
                         80,
-                        80
+                        80,
+                        81
                     ]
                 },
                 "rimes_assonants": {
@@ -11323,6 +11378,7 @@
                         3,
                         3,
                         3,
+                        4,
                         4,
                         4,
                         4,
@@ -11468,11 +11524,12 @@
                         2,
                         2,
                         2,
+                        2,
                         2
                     ]
                 },
                 "abast": {
-                    "fet": 103895,
+                    "fet": 115734,
                     "total": 536459,
                     "evolucio": [
                         0,
@@ -11606,14 +11663,15 @@
                         103895,
                         103895,
                         103895,
-                        103895
+                        103895,
+                        115734
                     ]
                 }
             },
             "va": {
-                "cerques": 1396,
+                "cerques": 1437,
                 "paraules": {
-                    "fet": 735,
+                    "fet": 754,
                     "total": 601130,
                     "evolucio": [
                         0,
@@ -11747,11 +11805,12 @@
                         732,
                         734,
                         735,
-                        735
+                        735,
+                        754
                     ]
                 },
                 "lemes": {
-                    "fet": 801,
+                    "fet": 827,
                     "total": 89721,
                     "evolucio": [
                         0,
@@ -11885,11 +11944,12 @@
                         798,
                         800,
                         801,
-                        801
+                        801,
+                        827
                     ]
                 },
                 "rimes_consonants": {
-                    "fet": 314,
+                    "fet": 321,
                     "total": 5807,
                     "evolucio": [
                         0,
@@ -12023,11 +12083,12 @@
                         314,
                         314,
                         314,
-                        314
+                        314,
+                        321
                     ]
                 },
                 "rimes_assonants": {
-                    "fet": 32,
+                    "fet": 34,
                     "total": 248,
                     "evolucio": [
                         0,
@@ -12161,7 +12222,8 @@
                         32,
                         32,
                         32,
-                        32
+                        32,
+                        34
                     ]
                 },
                 "naufragues": {
@@ -12299,11 +12361,12 @@
                         8,
                         8,
                         8,
+                        8,
                         8
                     ]
                 },
                 "abast": {
-                    "fet": 279333,
+                    "fet": 280576,
                     "total": 604277,
                     "evolucio": [
                         0,
@@ -12437,14 +12500,15 @@
                         279333,
                         279333,
                         279333,
-                        279333
+                        279333,
+                        280576
                     ]
                 }
             },
             "ba": {
-                "cerques": 956,
+                "cerques": 966,
                 "paraules": {
-                    "fet": 635,
+                    "fet": 641,
                     "total": 622784,
                     "evolucio": [
                         0,
@@ -12578,11 +12642,12 @@
                         622,
                         626,
                         634,
-                        635
+                        635,
+                        641
                     ]
                 },
                 "lemes": {
-                    "fet": 764,
+                    "fet": 772,
                     "total": 89721,
                     "evolucio": [
                         0,
@@ -12716,11 +12781,12 @@
                         750,
                         755,
                         763,
-                        764
+                        764,
+                        772
                     ]
                 },
                 "rimes_consonants": {
-                    "fet": 360,
+                    "fet": 363,
                     "total": 6330,
                     "evolucio": [
                         0,
@@ -12854,7 +12920,8 @@
                         354,
                         357,
                         360,
-                        360
+                        360,
+                        363
                     ]
                 },
                 "rimes_assonants": {
@@ -12975,6 +13042,7 @@
                         14,
                         14,
                         14,
+                        15,
                         15,
                         15,
                         15,
@@ -13130,11 +13198,12 @@
                         6,
                         6,
                         6,
+                        6,
                         6
                     ]
                 },
                 "abast": {
-                    "fet": 291818,
+                    "fet": 293582,
                     "total": 625984,
                     "evolucio": [
                         0,
@@ -13268,7 +13337,8 @@
                         291548,
                         291735,
                         291818,
-                        291818
+                        291818,
+                        293582
                     ]
                 }
             }

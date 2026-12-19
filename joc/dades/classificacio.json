@@ -1,5 +1,5 @@
 {
-  "actualitzacio": "19/12/2026 00:45:45",
+  "actualitzacio": "20/12/2026 00:45:47",
   "modalitats": {
     "diaria|dificil|60": {
       "titol": "Paraula del dia · Difícil",
@@ -883,117 +883,6 @@
     }
   },
   "diaria": {
-    "2026-11-19": {
-      "dificil": [
-        {
-          "sobrenom": "Ferran MB",
-          "punts": 11,
-          "paraula": "talbotip",
-          "dialecte": "ca",
-          "data": "19/11/2026"
-        },
-        {
-          "sobrenom": "Trull",
-          "punts": 7,
-          "paraula": "talbotip",
-          "dialecte": "ca",
-          "data": "19/11/2026"
-        },
-        {
-          "sobrenom": "Montse",
-          "punts": 4,
-          "paraula": "talbotip",
-          "dialecte": "ca",
-          "data": "19/11/2026"
-        },
-        {
-          "sobrenom": "Yaguito",
-          "punts": 4,
-          "paraula": "talbotip",
-          "dialecte": "ca",
-          "data": "19/11/2026"
-        },
-        {
-          "sobrenom": "Melicaco",
-          "punts": 3,
-          "paraula": "talbotip",
-          "dialecte": "ca",
-          "data": "19/11/2026"
-        },
-        {
-          "sobrenom": "Fredolic",
-          "punts": 3,
-          "paraula": "talbotip",
-          "dialecte": "ca",
-          "data": "19/11/2026"
-        },
-        {
-          "sobrenom": "lame mis pelotas",
-          "punts": 1,
-          "paraula": "talbotip",
-          "dialecte": "ca",
-          "data": "19/11/2026"
-        }
-      ],
-      "facil": [
-        {
-          "sobrenom": "Ferran MB",
-          "punts": 23,
-          "paraula": "alfabètiques",
-          "dialecte": "ca",
-          "data": "19/11/2026"
-        },
-        {
-          "sobrenom": "Montse",
-          "punts": 9,
-          "paraula": "alfabètiques",
-          "dialecte": "ca",
-          "data": "19/11/2026"
-        },
-        {
-          "sobrenom": "Yaguito",
-          "punts": 8,
-          "paraula": "alfabètiques",
-          "dialecte": "ca",
-          "data": "19/11/2026"
-        },
-        {
-          "sobrenom": "Melicaco",
-          "punts": 6,
-          "paraula": "alfabètiques",
-          "dialecte": "ca",
-          "data": "19/11/2026"
-        },
-        {
-          "sobrenom": "Trull",
-          "punts": 6,
-          "paraula": "alfabètiques",
-          "dialecte": "ca",
-          "data": "19/11/2026"
-        },
-        {
-          "sobrenom": "martpin",
-          "punts": 2,
-          "paraula": "alfabètiques",
-          "dialecte": "ca",
-          "data": "19/11/2026"
-        },
-        {
-          "sobrenom": "spiderman",
-          "punts": 1,
-          "paraula": "alfabètiques",
-          "dialecte": "va",
-          "data": "19/11/2026"
-        },
-        {
-          "sobrenom": "enzo i gael",
-          "punts": 1,
-          "paraula": "alfabètiques",
-          "dialecte": "ca",
-          "data": "19/11/2026"
-        }
-      ]
-    },
     "2026-11-20": {
       "dificil": [
         {
@@ -3484,6 +3373,61 @@
           "data": "18/12/2026"
         }
       ]
+    },
+    "2026-12-19": {
+      "dificil": [
+        {
+          "sobrenom": "Marta",
+          "punts": 9,
+          "paraula": "astrugància",
+          "dialecte": "ca",
+          "data": "19/12/2026"
+        },
+        {
+          "sobrenom": "Un anònim",
+          "punts": 8,
+          "paraula": "astrugància",
+          "dialecte": "ca",
+          "data": "19/12/2026"
+        },
+        {
+          "sobrenom": "Bernat",
+          "punts": 6,
+          "paraula": "astrugància",
+          "dialecte": "ca",
+          "data": "19/12/2026"
+        },
+        {
+          "sobrenom": "Fredolic",
+          "punts": 5,
+          "paraula": "astrugància",
+          "dialecte": "ca",
+          "data": "19/12/2026"
+        },
+        {
+          "sobrenom": "Trull",
+          "punts": 5,
+          "paraula": "astrugància",
+          "dialecte": "ca",
+          "data": "19/12/2026"
+        },
+        {
+          "sobrenom": "Melicaco",
+          "punts": 4,
+          "paraula": "astrugància",
+          "dialecte": "ca",
+          "data": "19/12/2026"
+        }
+      ],
+      "facil": [
+        {
+          "sobrenom": "Trull",
+          "punts": 3,
+          "paraula": "curvímetre",
+          "dialecte": "ca",
+          "data": "19/12/2026"
+        }
+      ]
     }
   },
   "diaria_millors": {
@@ -3915,18 +3859,18 @@
   "estadistiques": {
     "modalitats": {
       "diaria|dificil|60": {
-        "partides": 910,
+        "partides": 916,
         "mitjana": 5.4,
         "histograma": {
           "1": 74,
           "2": 109,
           "3": 134,
-          "4": 114,
-          "5": 117,
-          "6": 85,
+          "4": 115,
+          "5": 119,
+          "6": 86,
           "7": 66,
-          "8": 55,
-          "9": 43,
+          "8": 56,
+          "9": 44,
           "10": 34,
           "11": 23,
           "12": 23,
@@ -3940,12 +3884,12 @@
         }
       },
       "diaria|facil|60": {
-        "partides": 695,
+        "partides": 696,
         "mitjana": 10.2,
         "histograma": {
           "1": 38,
           "2": 52,
-          "3": 59,
+          "3": 60,
           "4": 58,
           "5": 59,
           "6": 75,
@@ -3995,25 +3939,25 @@
         }
       },
       "illimitat|dificil|120": {
-        "partides": 1148,
+        "partides": 1156,
         "mitjana": 9.5,
         "histograma": {
           "1": 32,
           "2": 46,
-          "3": 64,
+          "3": 65,
           "4": 91,
           "5": 85,
           "6": 85,
           "7": 78,
-          "8": 86,
-          "9": 77,
-          "10": 72,
+          "8": 87,
+          "9": 80,
+          "10": 73,
           "11": 72,
           "12": 74,
-          "13": 45,
+          "13": 46,
           "14": 43,
           "15": 30,
-          "16": 21,
+          "16": 22,
           "17": 28,
           "18": 19,
           "19": 14,
@@ -4031,16 +3975,16 @@
         }
       },
       "illimitat|dificil|30": {
-        "partides": 1306,
+        "partides": 1313,
         "mitjana": 4.9,
         "histograma": {
-          "1": 126,
+          "1": 127,
           "2": 189,
-          "3": 184,
-          "4": 188,
-          "5": 167,
-          "6": 123,
-          "7": 102,
+          "3": 185,
+          "4": 189,
+          "5": 169,
+          "6": 124,
+          "7": 103,
           "8": 76,
           "9": 42,
           "10": 37,
@@ -4054,24 +3998,24 @@
         }
       },
       "illimitat|dificil|60": {
-        "partides": 2212,
+        "partides": 2219,
         "mitjana": 5.9,
         "histograma": {
           "0": 2,
           "1": 146,
           "2": 228,
           "3": 249,
-          "4": 277,
+          "4": 278,
           "5": 260,
           "6": 235,
-          "7": 178,
-          "8": 176,
-          "9": 115,
+          "7": 179,
+          "8": 177,
+          "9": 116,
           "10": 108,
-          "11": 75,
+          "11": 77,
           "12": 51,
           "13": 34,
-          "14": 23,
+          "14": 24,
           "15": 25,
           "16": 14,
           "17": 6,
@@ -4159,29 +4103,29 @@
         }
       },
       "illimitat|facil|60": {
-        "partides": 939,
-        "mitjana": 7.0,
+        "partides": 954,
+        "mitjana": 7.1,
         "histograma": {
-          "1": 46,
+          "1": 47,
           "2": 75,
-          "3": 99,
+          "3": 100,
           "4": 85,
-          "5": 81,
+          "5": 82,
           "6": 90,
-          "7": 105,
-          "8": 82,
-          "9": 62,
-          "10": 58,
-          "11": 35,
-          "12": 21,
+          "7": 106,
+          "8": 85,
+          "9": 63,
+          "10": 60,
+          "11": 36,
+          "12": 22,
           "13": 19,
           "14": 18,
           "15": 7,
-          "16": 13,
-          "17": 13,
+          "16": 14,
+          "17": 14,
           "18": 4,
           "19": 5,
-          "20": 6,
+          "20": 7,
           "21": 4,
           "22": 4,
           "23": 2,
@@ -4192,31 +4136,6 @@
       }
     },
     "diaria": {
-      "2026-11-19": {
-        "dificil": {
-          "partides": 7,
-          "mitjana": 4.7,
-          "histograma": {
-            "1": 1,
-            "3": 2,
-            "4": 2,
-            "7": 1,
-            "11": 1
-          }
-        },
-        "facil": {
-          "partides": 8,
-          "mitjana": 7.0,
-          "histograma": {
-            "1": 2,
-            "2": 1,
-            "6": 2,
-            "8": 1,
-            "9": 1,
-            "23": 1
-          }
-        }
-      },
       "2026-11-20": {
         "dificil": {
           "partides": 5,
@@ -4882,22 +4801,42 @@
             "6": 1
           }
         }
+      },
+      "2026-12-19": {
+        "dificil": {
+          "partides": 6,
+          "mitjana": 6.2,
+          "histograma": {
+            "4": 1,
+            "5": 2,
+            "6": 1,
+            "8": 1,
+            "9": 1
+          }
+        },
+        "facil": {
+          "partides": 1,
+          "mitjana": 3.0,
+          "histograma": {
+            "3": 1
+          }
+        }
       }
     },
     "diaria_totals": {
       "dificil": {
-        "partides": 910,
+        "partides": 916,
         "mitjana": 5.4,
         "histograma": {
           "1": 74,
           "2": 109,
           "3": 134,
-          "4": 114,
-          "5": 117,
-          "6": 85,
+          "4": 115,
+          "5": 119,
+          "6": 86,
           "7": 66,
-          "8": 55,
-          "9": 43,
+          "8": 56,
+          "9": 44,
           "10": 34,
           "11": 23,
           "12": 23,
@@ -4911,12 +4850,12 @@
         }
       },
       "facil": {
-        "partides": 695,
+        "partides": 696,
         "mitjana": 10.2,
         "histograma": {
           "1": 38,
           "2": 52,
-          "3": 59,
+          "3": 60,
           "4": 58,
           "5": 59,
           "6": 75,

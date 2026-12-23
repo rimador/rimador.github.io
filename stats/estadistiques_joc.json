@@ -1,12 +1,7 @@
 {
-  "actualitzacio": "23/12/2026 00:45:51",
+  "actualitzacio": "24/12/2026 00:46:02",
   "grafics": {
     "grafic_linia_diaria": [
-      {
-        "data": "23/11",
-        "diaria": 11,
-        "illimitat": 56
-      },
       {
         "data": "24/11",
         "diaria": 14,
@@ -151,12 +146,17 @@
         "data": "22/12",
         "diaria": 15,
         "illimitat": 52
+      },
+      {
+        "data": "23/12",
+        "diaria": 11,
+        "illimitat": 5
       }
     ],
     "grafic_linia_hores": [
       {
         "hora": "00:00",
-        "percentatge": 4.95
+        "percentatge": 4.94
       },
       {
         "hora": "00:30",
@@ -212,11 +212,11 @@
       },
       {
         "hora": "07:00",
-        "percentatge": 0.37
+        "percentatge": 0.43
       },
       {
         "hora": "07:30",
-        "percentatge": 1.35
+        "percentatge": 1.34
       },
       {
         "hora": "08:00",
@@ -224,11 +224,11 @@
       },
       {
         "hora": "08:30",
-        "percentatge": 2.85
+        "percentatge": 2.84
       },
       {
         "hora": "09:00",
-        "percentatge": 3.46
+        "percentatge": 3.45
       },
       {
         "hora": "09:30",
@@ -236,11 +236,11 @@
       },
       {
         "hora": "10:00",
-        "percentatge": 2.74
+        "percentatge": 2.73
       },
       {
         "hora": "10:30",
-        "percentatge": 1.77
+        "percentatge": 1.76
       },
       {
         "hora": "11:00",
@@ -248,7 +248,7 @@
       },
       {
         "hora": "11:30",
-        "percentatge": 2.62
+        "percentatge": 2.61
       },
       {
         "hora": "12:00",
@@ -256,7 +256,7 @@
       },
       {
         "hora": "12:30",
-        "percentatge": 1.99
+        "percentatge": 2.0
       },
       {
         "hora": "13:00",
@@ -264,7 +264,7 @@
       },
       {
         "hora": "13:30",
-        "percentatge": 1.44
+        "percentatge": 1.45
       },
       {
         "hora": "14:00",
@@ -272,11 +272,11 @@
       },
       {
         "hora": "14:30",
-        "percentatge": 2.01
+        "percentatge": 2.0
       },
       {
         "hora": "15:00",
-        "percentatge": 3.3
+        "percentatge": 3.32
       },
       {
         "hora": "15:30",
@@ -284,7 +284,7 @@
       },
       {
         "hora": "16:00",
-        "percentatge": 3.69
+        "percentatge": 3.73
       },
       {
         "hora": "16:30",
@@ -312,15 +312,15 @@
       },
       {
         "hora": "19:30",
-        "percentatge": 2.73
+        "percentatge": 2.72
       },
       {
         "hora": "20:00",
-        "percentatge": 2.55
+        "percentatge": 2.54
       },
       {
         "hora": "20:30",
-        "percentatge": 1.89
+        "percentatge": 1.88
       },
       {
         "hora": "21:00",
@@ -332,19 +332,19 @@
       },
       {
         "hora": "22:00",
-        "percentatge": 3.39
+        "percentatge": 3.38
       },
       {
         "hora": "22:30",
-        "percentatge": 4.53
+        "percentatge": 4.52
       },
       {
         "hora": "23:00",
-        "percentatge": 5.35
+        "percentatge": 5.34
       },
       {
         "hora": "23:30",
-        "percentatge": 5.38
+        "percentatge": 5.37
       }
     ]
   }

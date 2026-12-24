@@ -112,6 +112,9 @@ function doPost(e) {
     if (p.tipus === 'llegir') {
       return llegirFull(p);
     }
+    if (p.tipus === 'wrapped') {
+      return llegirWrapped(p);
+    }
 
     var cerca = validar(p);
     if (cerca.motiu) {
@@ -412,6 +415,31 @@ function llegirFull(p) {
   }
   return ContentService.createTextOutput(linies.join('\n') + '\n')
     .setMimeType(ContentService.MimeType.CSV);
+}
+
+/**
+ * El resum del Wrapped d'un usuari, en JSON, o "null" si no en té.
+ *
+ * Els resums són a la pestanya "Wrapped" (columna A, l'identificador; columna B,
+ * el JSON), que s'importa a mà del resums.csv que fa "wrapped - 2026/genera.py".
+ * NO POT SER LA PRIMERA PESTANYA: la primera és la de les cerques (vegeu
+ * getSheets()[0] a doPost).
+ *
+ * Aquí no hi ha clau: l'identificador ho és. Només el sap el navegador de qui ha
+ * fet les cerques, i no s'endevina provant. Per això només es torna el d'un
+ * identificador sencer i del format nou: els antics ("usuari_12345") tenen cinc
+ * xifres i es podrien provar tots.
+ */
+function llegirWrapped(p) {
+  var usuari = String(p.usuari || '');
+  if (!/^usr_[a-z0-9]{8}_[a-z0-9]{4,5}$/.test(usuari)) return resposta('null');
+
+  var full = SpreadsheetApp.getActiveSpreadsheet().getSheetByName('Wrapped');
+  if (!full) return resposta('Error: falta la pestanya Wrapped');
+
+  var trobat = full.getRange(1, 1, full.getLastRow(), 1).createTextFinder(usuari)
+    .matchEntireCell(true).matchCase(true).findNext();
+  return resposta(trobat ? String(full.getRange(trobat.getRow(), 2).getValue()) : 'null');
 }
 
 function casellaCsv(valor) {

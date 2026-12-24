@@ -251,6 +251,11 @@ rimador.cat/joc/?p=1&d=ca&m=c&t=15&r=2&n=20&x=200&a=123&s=5dawtj
 
 ## El freestyle
 
+> **Ara `freestyle_beta.html` només redirigeix** a
+> <https://ferranodriozola.github.io/rimador-betes/freestyle/>, i ja no surt al
+> `sitemap.xml`. El que segueix descriu la pàgina que hi havia; el
+> `joc/js/freestyle.js` encara és al repositori, però no el carrega ningú.
+
 Una pàgina a part, `freestyle_beta.html` **a l'arrel del lloc**
 (`rimador.cat/freestyle_beta.html`), que **no és un joc**: és un generador de
 paraules per a qui fa freestyle. Cada X segons en surt una de nova en gran, amb

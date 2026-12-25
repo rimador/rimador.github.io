@@ -32,6 +32,13 @@ l'apendix), i el sincronitzar.py ho veu com una fila que se'n va i una de nova
 amb la mateixa transcripció. Moure-la sense canviar-la no es pot: per al
 sincronitzar.py seria una reordenació, i s'aturaria.
 
+MOLTES DE COP. La cerca per lletres ("mèrics", al final de la paraula) diu com
+sonen aquelles lletres a cada dialecte i quantes vegades de cada manera, i en
+deixa canviar una manera per una altra a totes les paraules que la facin, o a
+totes menys les que desmarquis. Quin tros de la transcripció és de quines
+lletres ho diu el lletres_i_fonemes.py. Un lot només toca transcripcions, es
+desa sencer o no es desa, i es pot desfer mentre la pàgina sigui oberta.
+
 QUÈ NO FA. Ni commit ni push. Quan acabes, comitejes la col_10 (i el
 diccionari o les col_5 a 8, si n'has tocat res) i el workflow refà la resta.
 Abans d'engegar-la, un git pull: si el workflow ha comitejat una col_10 nova i
@@ -52,6 +59,7 @@ el seu INVENTARI: un símbol que no hi sigui, la rima assonant se'l menjaria.
 
 import argparse
 import bisect
+import errno
 import json
 import os
 import sys
@@ -66,6 +74,7 @@ if DIR_SCRIPTS not in sys.path:
 
 import camins
 import col_10 as modul_col_10
+import lletres_i_fonemes
 from afegir_paraula import clau_dordre
 from columnes import ACCENT, INVENTARI, VOCALS, calcular_rimes
 
@@ -75,7 +84,11 @@ MAX_RESULTATS = 60
 # Les de "comença per" i "acaba per" van per pàgines: en una cerca com "acaba
 # en -ció" hi ha milers d'entrades, i cada targeta són quatre camps editables.
 PER_PAGINA = 50
-MODES = ("exacta", "comenca", "acaba")
+# Com es mira si un text (una paraula, una transcripció) és el que es busca.
+MODES = {"exacta": str.__eq__, "comenca": str.startswith, "acaba": str.endswith,
+         "conte": str.__contains__}
+# Quantes paraules d'exemple es donen de cada manera de sonar.
+EXEMPLES = 5
 ON = ("paraula", "lema", "fonetica", "rima")
 ACCENTS = ("ˈ", "ˌ")
 
@@ -97,6 +110,15 @@ NOMS_DIALECTES = {"ca": "central", "nw": "nord-occidental", "va": "valencià", "
 ENLLACOS = ("Vicc", "Viq", "Diec")
 # Els set camps del diccionari, tal com es diuen als missatges.
 NOMS_CAMPS = ("paraula", "lema", "codi", "síl·labes", *ENLLACOS)
+
+
+def escriure_textos(textos):
+    """{camí: text}. Primer tots els temporals i després tots els reemplaçaments."""
+    for cami, text in textos.items():
+        with open(cami + ".desant", "w", encoding="utf-8") as sortida:
+            sortida.write(text)
+    for cami in textos:
+        os.replace(cami + ".desant", cami)
 
 
 class DadesDelDiccionari:
@@ -355,11 +377,7 @@ class Fitxer:
         textos = {cami: "\n".join(self.linies) if cami == self.cami else self.dades.text(cami)
                   for cami in canviats}
         try:
-            for cami, text in textos.items():
-                with open(cami + ".desant", "w", encoding="utf-8") as sortida:
-                    sortida.write(text)
-            for cami in textos:
-                os.replace(cami + ".desant", cami)
+            escriure_textos(textos)
         except OSError:
             # La memòria ja porta el canvi i els fitxers potser no: que manin
             # els fitxers.
@@ -367,6 +385,22 @@ class Fitxer:
             raise
         self.mtime = self.mtimes()
         return list(textos)
+
+    def transcripcio(self, fila, codi):
+        """La d'un dialecte, o None si aquesta fila no en té."""
+        trossos = modul_col_10.TROS.split(self.linies[fila])
+        return dict(zip(trossos[1::2], trossos[2::2])).get(codi)
+
+    def posar_transcripcio(self, fila, codi, valor):
+        """Només a la memòria: d'escriure-ho se n'encarrega qui ho demana. La
+        identitat no canvia, i els índexs per paraula i per lema tampoc."""
+        trossos = modul_col_10.TROS.split(self.linies[fila])
+        linia = trossos[0]
+        for seu, actual in zip(trossos[1::2], trossos[2::2]):
+            linia += modul_col_10.marca(seu) + (valor if seu == codi else actual)
+        self.linies[fila] = linia
+        if self._fonetica is not None:
+            self._posar_fonetica(fila, linia)
 
 
 # Per quina clau van ordenades les paraules. El diccionari, la de
@@ -459,14 +493,15 @@ class Servidor:
             print(f"  {camins.relatiu(fitxer.cami)}: {camins.mil(len(fitxer.linies))} línies")
 
     def cercar(self, text, mode="exacta", des_de=0, on="paraula", dialecte=None, totes=False):
-        """Tres maneres, i totes sense mirar majúscules:
+        """Quatre maneres, i totes sense mirar majúscules:
 
             exacta    la paraula tal com l'has escrita, accents inclosos. Si no
                       n'hi ha cap, et proposa les que s'hi assemblen
             comenca   les entrades de les paraules que comencen així
             acaba     les entrades de les paraules que acaben així
+            conte     les entrades de les paraules que ho duen a qualsevol lloc
 
-        Les dues últimes per ordre alfabètic i de PER_PAGINA en PER_PAGINA,
+        Les tres últimes per ordre alfabètic i de PER_PAGINA en PER_PAGINA,
         començant per la des_de (o totes d'una, amb totes=True).
 
         Amb on="fonetica", el mateix però sobre les transcripcions: les de tots
@@ -495,7 +530,7 @@ class Servidor:
                 return {**self._per_rima(rima, des_de, dialecte, totes), "rima": rima}
             if on == "fonetica":
                 return self._per_fonetica(mode, normalitzar_fonetica(text), des_de, dialecte, totes)
-            if mode in ("comenca", "acaba"):
+            if mode != "exacta":
                 return self._entrades_que(mode, text.lower(), des_de, totes)
 
             resultats = self._buscar(lambda f: f.per_paraula.get(text.lower(), []))
@@ -507,7 +542,7 @@ class Servidor:
         trobades = []
         for ordre, fitxer in enumerate(self.fitxers.values()):
             for minuscula, files in fitxer.per_paraula.items():
-                if minuscula.startswith(text) if mode == "comenca" else minuscula.endswith(text):
+                if MODES[mode](minuscula, text):
                     paraula = fitxer.linies[files[0]].split(modul_col_10.SEPARADOR, 1)[0]
                     # Les entrades d'una mateixa paraula juntes, primer les del
                     # diccionari i després les dels apendixs, i cadascuna per fila.
@@ -537,12 +572,7 @@ class Servidor:
         """Si no hi has posat cap accent, les transcripcions es comparen sense
         els seus: "ɔnə" troba dˈɔnə, i "dɔnə" també. Si n'hi poses, compten."""
         amb_accent = any(accent in text for accent in ACCENTS)
-        if mode == "exacta":
-            compara = lambda valor: valor == text
-        elif mode == "comenca":
-            compara = lambda valor: valor.startswith(text)
-        else:
-            compara = lambda valor: valor.endswith(text)
+        compara = lambda valor: MODES[mode](valor, text)
         coincideix = compara if amb_accent else lambda valor: compara(sense_accents(valor))
         return self._pagina(self._transcripcions_que(coincideix, dialecte), des_de, totes)
 
@@ -603,6 +633,134 @@ class Servidor:
                                                           not clau_dordre(paraula).startswith(clau),
                                                           len(paraula), paraula))
         return [{"suggeriment": paraula} for paraula in ordenades[:MAX_RESULTATS]]
+
+    def _ocurrencies(self, lletres, mode, dialecte=None):
+        """De cada fila amb aquestes lletres: (fitxer, fila, paraula, {codi:
+        (transcripció, trossos)}), amb els trossos de lletres_i_fonemes. De
+        tots els dialectes o només del que diguis."""
+        for fitxer in self.fitxers.values():
+            for minuscula, files in fitxer.per_paraula.items():
+                if not MODES[mode](minuscula, lletres):
+                    continue
+                grafies, on = lletres_i_fonemes.grafies_i_llocs(minuscula, lletres, mode)
+                # Una paraula amb unes quantes entrades sol sonar igual a totes.
+                fets = {}
+                for fila in files if on else ():
+                    trossos = modul_col_10.TROS.split(fitxer.linies[fila])
+                    transcripcions = {}
+                    for codi, valor in zip(trossos[1::2], trossos[2::2]):
+                        if dialecte and codi != dialecte:
+                            continue
+                        if valor not in fets:
+                            fets[valor] = lletres_i_fonemes.trossos(grafies, on, valor) or []
+                        transcripcions[codi] = (valor, fets[valor])
+                    yield (fitxer, fila, trossos[0].split(modul_col_10.SEPARADOR, 1)[0],
+                           transcripcions)
+
+    def sons_de(self, lletres, mode):
+        """Com sonen unes lletres a cada dialecte: {codi: [{sons, quantes,
+        dubtoses, exemples}]}, de la manera més freqüent a la que menys."""
+        lletres = lletres.strip().lower()
+        if not lletres:
+            return {"dialectes": {}, "entrades": 0}
+        dialectes, entrades = {}, 0
+        with self.pany:
+            for fitxer in self.fitxers.values():
+                fitxer.al_dia()
+            for _, _, paraula, transcripcions in self._ocurrencies(lletres, mode):
+                entrades += 1
+                for codi, (valor, trossos) in transcripcions.items():
+                    maneres = dialectes.setdefault(codi, {})
+                    for de, a, dubtos in trossos:
+                        sons = valor[de:a]
+                        manera = maneres.setdefault(sons, {"sons": sons, "quantes": 0,
+                                                           "dubtoses": 0, "exemples": []})
+                        manera["quantes"] += 1
+                        manera["dubtoses"] += dubtos
+                        if len(manera["exemples"]) < EXEMPLES and paraula not in manera["exemples"]:
+                            manera["exemples"].append(paraula)
+        return {"entrades": entrades, "dialectes": {
+            codi: sorted(maneres.values(), key=lambda manera: (-manera["quantes"], manera["sons"]))
+            for codi, maneres in dialectes.items()}}
+
+    def files_que_sonen(self, lletres, mode, dialecte, sons):
+        """Les files on aquelles lletres sonen així en un dialecte, i a quins
+        trossos de la transcripció: el que la pàgina ensenya abans de canviar-ho."""
+        lletres = lletres.strip().lower()
+        files = []
+        with self.pany:
+            for fitxer in self.fitxers.values():
+                fitxer.al_dia()
+            for fitxer, fila, paraula, transcripcions in \
+                    self._ocurrencies(lletres, mode, dialecte) if lletres else ():
+                valor, trossos = transcripcions.get(dialecte, ("", []))
+                seus = [tros for tros in trossos if valor[tros[0]:tros[1]] == sons]
+                if seus:
+                    files.append({"fitxer": fitxer.clau, "etiqueta": fitxer.etiqueta, "fila": fila,
+                                  "paraula": paraula, "transcripcio": valor,
+                                  "trossos": [tros[:2] for tros in seus],
+                                  "dubtosa": any(tros[2] for tros in seus)})
+        files.sort(key=lambda una: (clau_dordre(una["paraula"]), una["paraula"]))
+        return {"files": files}
+
+    def desar_lot(self, peticio):
+        """Molts canvis de transcripció d'una: o tots o cap.
+
+            {"canvis": [{fitxer, fila, paraula, dialecte, abans, despres}, ...]}
+
+        Desfer un lot és enviar-lo amb l'abans i el despres girats."""
+        canvis = peticio.get("canvis")
+        if not isinstance(canvis, list) or not canvis or \
+                not all(isinstance(canvi, dict) for canvi in canvis):
+            return 400, {"error": "No hi ha cap canvi per desar."}
+        with self.pany:
+            for fitxer in self.fitxers.values():
+                fitxer.al_dia()
+            errors, vistos = [], set()
+            for canvi in canvis:
+                fitxer, fila = self.fitxers.get(canvi.get("fitxer")), canvi.get("fila")
+                codi, despres = canvi.get("dialecte"), canvi.get("despres")
+                if fitxer is None or type(fila) is not int or not isinstance(despres, str):
+                    return 400, {"error": "Hi ha un canvi mal format."}
+                if not 0 <= fila < len(fitxer.linies) \
+                        or fitxer.paraula(fila) != canvi.get("paraula") \
+                        or canvi.get("abans") is None \
+                        or fitxer.transcripcio(fila, codi) != canvi["abans"]:
+                    return 409, {"error": f"«{canvi.get('paraula')}» ha canviat des que l'has "
+                                          f"cercada. No s'ha desat res: torna a cercar."}
+                if (fitxer.clau, fila, codi) in vistos:
+                    return 400, {"error": f"«{canvi['paraula']}» hi és dues vegades."}
+                vistos.add((fitxer.clau, fila, codi))
+                mals = problemes(despres)
+                if mals:
+                    errors.append(f"{canvi['paraula']}: {', '.join(mals)}")
+            if errors:
+                return 400, {"error": "No s'ha desat res. " + "; ".join(errors[:5])
+                                      + (f"; i {len(errors) - 5} més" if len(errors) > 5 else "")}
+
+            tocats = {}
+            for canvi in canvis:
+                fitxer = self.fitxers[canvi["fitxer"]]
+                if canvi["despres"] != canvi["abans"]:
+                    fitxer.posar_transcripcio(canvi["fila"], canvi["dialecte"], canvi["despres"])
+                    tocats[fitxer.cami] = fitxer
+            try:
+                escriure_textos({cami: "\n".join(fitxer.linies) for cami, fitxer in tocats.items()})
+            except OSError as error:
+                # Com a Fitxer.desar(): que manin els fitxers.
+                for fitxer in tocats.values():
+                    fitxer.carregar()
+                return 500, {"error": f"No s'ha pogut escriure ({error}). Torna a cercar "
+                                      f"per veure què ha quedat desat."}
+            for fitxer in tocats.values():
+                fitxer.mtime = fitxer.mtimes()
+
+        canviats = [canvi for canvi in canvis if canvi["despres"] != canvi["abans"]]
+        print(f"  desat un lot de {camins.mil(len(canviats))}: "
+              + ", ".join(f"{canvi['paraula']} ({canvi['dialecte']}) {canvi['abans']} → {canvi['despres']}"
+                          for canvi in canviats[:3]) + ("…" if len(canviats) > 3 else ""), flush=True)
+        return 200, {"canviats": len(canviats),
+                     "desats": [os.path.basename(cami) for cami in tocats]}
 
     def desar(self, peticio):
         fitxer = self.fitxers.get(peticio.get("fitxer"))
@@ -753,6 +911,16 @@ def fer_handler(servidor):
                 dialecte = consulta.get("dialecte", [""])[0] or None
                 totes = consulta.get("totes", [""])[0] == "1"
                 self._json(200, servidor.cercar(text, mode, des_de, on, dialecte, totes))
+            elif url.path in ("/api/sons", "/api/files"):
+                consulta = {clau: valors[0] for clau, valors in
+                            parse_qs(url.query, keep_blank_values=True).items()}
+                lletres, mode = consulta.get("q", ""), consulta.get("mode", "acaba")
+                if mode not in MODES:
+                    return self._json(400, {"error": f"El mode ha de ser {', '.join(MODES)}."})
+                if url.path == "/api/sons":
+                    return self._json(200, servidor.sons_de(lletres, mode))
+                self._json(200, servidor.files_que_sonen(lletres, mode, consulta.get("dialecte"),
+                                                         consulta.get("sons", "")))
             elif url.path == "/api/lloc":
                 consulta = parse_qs(url.query)
                 try:
@@ -765,14 +933,16 @@ def fer_handler(servidor):
                 self._json(404, {"error": "no hi és"})
 
         def do_POST(self):
-            if urlparse(self.path).path != "/api/desa":
+            accio = {"/api/desa": servidor.desar,
+                     "/api/desa-lot": servidor.desar_lot}.get(urlparse(self.path).path)
+            if accio is None:
                 return self._json(404, {"error": "no hi és"})
             llargada = int(self.headers.get("Content-Length", 0))
             try:
                 peticio = json.loads(self.rfile.read(llargada) or b"{}")
             except json.JSONDecodeError:
                 return self._json(400, {"error": "La petició no és JSON."})
-            self._json(*servidor.desar(peticio))
+            self._json(*accio(peticio))
 
     return Handler
 
@@ -785,7 +955,15 @@ def main():
 
     servidor = Servidor()
     # Només localhost: aquesta pàgina escriu al repositori.
-    http = ThreadingHTTPServer(("127.0.0.1", opcions.port), fer_handler(servidor))
+    try:
+        http = ThreadingHTTPServer(("127.0.0.1", opcions.port), fer_handler(servidor))
+    except OSError as error:
+        if error.errno != errno.EADDRINUSE:
+            raise
+        print(f"\nEl port {opcions.port} ja està ocupat: segurament ja en tens un d'obert en una "
+              f"altra finestra.\nAtura'l allà amb Ctrl+C i torna a engegar aquest. Si no trobes la "
+              f"finestra:\n\n    kill $(lsof -tnP -iTCP:{opcions.port} -sTCP:LISTEN)\n")
+        return 1
     adreca = f"http://localhost:{opcions.port}"
     print(f"\nObert a {adreca}  (Ctrl+C per aturar-lo)")
     print("Recorda: git pull abans de començar, i commit de la col_10 en acabar.\n")

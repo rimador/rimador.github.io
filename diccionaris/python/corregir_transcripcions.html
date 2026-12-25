@@ -135,6 +135,32 @@
     .modes { flex: 1 1 100%; }
     .modes label { flex: 1; justify-content: center; padding: 8px 6px; }
   }
+  /* La cerca per lletres: les maneres de sonar de cada dialecte i, a dins de
+     cadascuna, el panell per canviar-la per una altra. */
+  .ipa { font-family: "Charis SIL", "Doulos SIL", "Gentium Plus", serif; }
+  .manera { border-top: 1px dashed var(--vora); padding: 6px 0; }
+  .manera > .resum { display: grid; grid-template-columns: minmax(90px, auto) 90px 1fr auto; gap: 4px 12px;
+                     align-items: center; }
+  .manera > .resum .ipa { font-size: 18px; font-weight: 600; }
+  .manera .exemples, .manera .quantes { font-size: 13px; color: var(--suau); }
+  .manera .avis { color: var(--avis); font-size: 13px; }
+  .manera .exemples { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .canvi { margin: 8px 0 4px; padding: 10px 12px; border: 1px solid var(--vora); border-radius: 8px; }
+  .canvi .per { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .canvi .per input.ipa { flex: 1; min-width: 120px; padding: 6px 10px; border: 1px solid var(--vora);
+                      border-radius: 6px; background: var(--paper); font-size: 18px; }
+  .canvi .per input.ipa.invalid { border-color: var(--mal); }
+  .canvi .missatge { font-size: 13px; margin: 6px 0; min-height: 1.4em; }
+  .canvi .missatge.avis { color: var(--avis); }
+  .canvi .files { max-height: 420px; overflow: auto; border-top: 1px solid var(--vora); }
+  .canvi .files label { display: flex; flex-wrap: wrap; gap: 2px 10px; align-items: baseline; padding: 3px 0;
+                        cursor: pointer; }
+  .canvi .files label:not(:has(input:checked)) { opacity: .5; }
+  .canvi .files .ipa { margin-left: auto; }
+  .canvi .files mark { background: var(--canviat); color: inherit; }
+  @media (max-width: 560px) {
+    .manera > .resum { grid-template-columns: 1fr auto; }
+  }
   section.registre h2 { font-size: 15px; margin: 30px 0 8px; }
   section.registre ul { list-style: none; padding: 0; margin: 0; }
   section.registre li { display: flex; gap: 10px; align-items: baseline; padding: 6px 0;
@@ -165,11 +191,13 @@
         <label><input type="radio" name="on" value="lema">Lema</label>
         <label><input type="radio" name="on" value="fonetica">Fonètica</label>
         <label><input type="radio" name="on" value="rima">Rima</label>
+        <label title="Com sonen unes lletres a cada dialecte, i canviar-ho a totes les paraules alhora"><input type="radio" name="on" value="lletres">Lletres</label>
       </div>
       <div class="modes" id="com" role="radiogroup" aria-label="Com cercar">
         <label><input type="radio" name="mode" value="exacta" checked>Exacta</label>
         <label><input type="radio" name="mode" value="comenca">Comença per</label>
         <label><input type="radio" name="mode" value="acaba">Acaba per</label>
+        <label><input type="radio" name="mode" value="conte">Conté</label>
       </div>
       <select id="dialecte" aria-label="Dialecte" hidden>
         <option value="">tots els dialectes</option>
@@ -192,6 +220,7 @@ const SIMBOLS = "ˈ ˌ ə ɛ ɔ ɾ r ʎ ɲ ŋ ʒ ʃ ɡ β ð ɣ ɱ z j w".split(
 const ORDRE = ["ca", "nw", "va", "ba"];
 let config = { dialectes: {}, vocals: "", accent: "ˈ", inventari: "" };
 let darrerCamp = null;
+let tornDeCerca = 0;   // perquè una cerca lenta no pinti damunt d'una de posterior
 const registre = [];
 
 const $ = id => document.getElementById(id);
@@ -224,6 +253,7 @@ const NOMS_MODES = {
   exacta: ["que soni", "que sonin"],
   comenca: ["que comenci per", "que comencin per"],
   acaba: ["que acabi en", "que acabin en"],
+  conte: ["que contingui", "que continguin"],
 };
 const NOMS_RIMA = ["que rimi", "que rimin"];
 
@@ -233,6 +263,7 @@ const INDICACIONS = {
   lema: "Lema o una de les seves formes (inepte, inepta…)",
   fonetica: "Transcripció (dˈɔnə, ɔnə, kˈant…)",
   rima: "Rima (ɛktə) o una transcripció (pəɾfˈɛktə)",
+  lletres: "Lletres de la paraula (mèrics, des, ix…)",
 };
 // Les que surten amb els dialectes l'un al costat de l'altre.
 const COMPACTES = ["lema", "rima"];
@@ -342,7 +373,20 @@ async function cercar(text, opcions = opcionsTriades()) {
   estat(opcions.on === "fonetica" || opcions.on === "rima"
         ? "Cercant… (la primera cerca per fonètica o per rima triga uns segons)" : "Cercant…");
   $("resultats").innerHTML = "";
+  const torn = ++tornDeCerca;
+  if (opcions.on === "lletres") {
+    const resposta = await fetch(`/api/sons?q=${encodeURIComponent(text)}&mode=${opcions.mode}`);
+    const sons = await resposta.json();
+    if (torn !== tornDeCerca) return;
+    // La pàgina es llegeix del disc a cada visita i el servidor, només en engegar.
+    if (resposta.status === 404)
+      return estat("El servidor és d'abans d'aquesta cerca: atura'l i torna'l a engegar.", true);
+    if (!resposta.ok) return estat(sons.error, true);
+    mostrarSons(text.trim(), opcions, sons);
+    return;
+  }
   const resposta = await fetch(cercaUrl(text, opcions)).then(r => r.json());
+  if (torn !== tornDeCerca) return;
 
   if (opcions.on !== "paraula" || opcions.mode !== "exacta") {
     if (!resposta.total) return estat(`No hi ha cap entrada ${descripcio(text, opcions, 1, resposta)}.`, true);
@@ -362,6 +406,211 @@ async function cercar(text, opcions = opcionsTriades()) {
   for (const entrada of resultats) $("resultats").append(targeta(entrada));
   const primer = $("resultats").querySelector(".dialecte input");
   if (primer) darrerCamp = primer;
+}
+
+// ---- La cerca per lletres ----------------------------------------------------
+
+const MANERES_A_LA_VISTA = 12;
+const FILES_A_LA_VISTA = 200;
+const sonsHtml = sons => sons ? esc(sons) : "∅ (no sona)";
+
+// Una targeta per dialecte amb totes les maneres com hi sonen aquelles lletres.
+function mostrarSons(text, opcions, { entrades, dialectes }) {
+  if (!entrades) return estat(`No hi ha cap entrada ${NOMS_MODES[opcions.mode][0]} «${text}».`, true);
+  estat(`${nombre(entrades)} ${entrades === 1 ? "entrada" : "entrades"} `
+        + `${NOMS_MODES[opcions.mode][entrades === 1 ? 0 : 1]} «${text}»`);
+  for (const codi of ORDRE.filter(codi => dialectes[codi]?.length)) {
+    const maneres = dialectes[codi];
+    const caixa = document.createElement("div");
+    caixa.className = "targeta";
+    caixa.innerHTML = `<div class="cap"><strong>${esc(config.dialectes[codi] || codi)}</strong>
+      <span class="meta">${maneres.length === 1 ? "sempre sona igual" : `${nombre(maneres.length)} possibilitats`}</span></div>`;
+    const afegir = llista => { for (const una of llista) caixa.append(manera(text, opcions, codi, una)); };
+    afegir(maneres.slice(0, MANERES_A_LA_VISTA));
+    if (maneres.length > MANERES_A_LA_VISTA) {
+      const boto = document.createElement("button");
+      boto.textContent = `Mostra les altres ${nombre(maneres.length - MANERES_A_LA_VISTA)}`;
+      boto.onclick = () => { boto.remove(); afegir(maneres.slice(MANERES_A_LA_VISTA)); };
+      caixa.append(boto);
+    }
+    $("resultats").append(caixa);
+  }
+}
+
+function manera(text, opcions, codi, { sons, quantes, dubtoses, exemples }) {
+  const caixa = document.createElement("div");
+  caixa.className = "manera";
+  caixa.innerHTML = `<div class="resum">
+      <span class="ipa">${sonsHtml(sons)}</span>
+      <span class="quantes">${nombre(quantes)} ${quantes === 1 ? "cop" : "cops"}</span>
+      <span class="exemples">${esc(exemples.join(", "))}${quantes > exemples.length ? "…" : ""}
+        ${dubtoses ? `<span class="avis" title="No és clar quin tros de la transcripció és de quina lletra">· ${nombre(dubtoses)} ${dubtoses === 1 ? "dubtosa" : "dubtoses"}</span>` : ""}</span>
+      <button type="button" aria-expanded="false">Canvia</button>
+    </div>`;
+  const boto = caixa.querySelector("button");
+  let panell = null;
+  boto.onclick = async () => {
+    if (!panell) {
+      boto.disabled = true;
+      const { files } = await fetch(`/api/files?q=${encodeURIComponent(text)}&mode=${opcions.mode}`
+        + `&dialecte=${codi}&sons=${encodeURIComponent(sons)}`).then(r => r.json());
+      boto.disabled = false;
+      panell = panellDeCanvi(text, opcions, codi, sons, files);
+      panell.hidden = true;
+      caixa.append(panell);
+    }
+    panell.hidden = !panell.hidden;
+    boto.setAttribute("aria-expanded", !panell.hidden);
+    if (!panell.hidden) panell.querySelector(".per input").focus();
+  };
+  return caixa;
+}
+
+function panellDeCanvi(text, opcions, codi, sons, files) {
+  // Les dubtoses al davant i desmarcades: s'han de mirar una per una.
+  files.sort((a, b) => b.dubtosa - a.dubtosa);
+  const triades = new Set(files.filter(fila => !fila.dubtosa));
+  const caixa = document.createElement("div");
+  caixa.className = "canvi";
+  caixa.innerHTML = `
+    <div class="per">
+      <span><span class="ipa">${sonsHtml(sons)}</span> →</span>
+      <input class="ipa" spellcheck="false" autocomplete="off" aria-label="Com ha de sonar">
+      <label><input type="checkbox" data-totes> totes</label>
+      <button type="button" class="principal"></button>
+    </div>
+    <div class="missatge" role="status"></div>
+    <div class="files"></div>`;
+  const input = caixa.querySelector(".per input.ipa");
+  const totes = caixa.querySelector("[data-totes]");
+  const boto = caixa.querySelector("button.principal");
+  const missatge = caixa.querySelector(".missatge");
+  const llista = caixa.querySelector(".files");
+  input.value = sons;
+
+  // Només els trossos d'aquelles lletres; la resta de la transcripció no es toca.
+  function partida(fila, marcar) {
+    let surt = "", posicio = 0;
+    for (const [de, a] of fila.trossos) {
+      surt += marcar(fila.transcripcio.slice(posicio, de), false) + marcar(null, true);
+      posicio = a;
+    }
+    return surt + marcar(fila.transcripcio.slice(posicio), false);
+  }
+  const despres = fila => partida(fila, (tros, canviat) => canviat ? input.value : tros);
+  const despresHtml = fila => partida(fila, (tros, canviat) =>
+    canviat ? `<mark>${esc(input.value)}</mark>` : esc(tros));
+
+  function pintarFiles(quantes) {
+    llista.innerHTML = "";
+    for (const fila of files.slice(0, quantes)) {
+      const label = document.createElement("label");
+      label.innerHTML = `<input type="checkbox"><strong>${esc(fila.paraula)}</strong>
+        ${fila.dubtosa ? `<span class="avis">dubtosa</span>` : ""}
+        ${fila.fitxer === "dicc" ? "" : `<span class="quantes">${esc(fila.etiqueta)}</span>`}
+        <span class="ipa"></span>`;
+      const casella = label.querySelector("input");
+      casella.checked = triades.has(fila);
+      casella.onchange = () => { casella.checked ? triades.add(fila) : triades.delete(fila); refrescar(); };
+      label.pintar = () => label.querySelector(".ipa").innerHTML =
+        `${esc(fila.transcripcio)} → ${despresHtml(fila)}`;
+      label.pintar();
+      llista.append(label);
+    }
+    if (files.length > quantes) {
+      const mes = document.createElement("button");
+      mes.type = "button";
+      mes.textContent = `Mostra'n més (${nombre(files.length - quantes)} no es veuen, i també es canviarien)`;
+      mes.onclick = () => pintarFiles(quantes * 5);
+      llista.append(mes);
+    }
+  }
+
+  function refrescar() {
+    const valor = input.value;
+    const accents = tros => tros.split(config.accent).length;
+    // Buit vol dir que aquelles lletres no sonen: s'hi val.
+    const errors = valor ? problemes(valor) : [];
+    input.classList.toggle("invalid", errors.length > 0);
+    totes.checked = triades.size === files.length;
+    totes.indeterminate = triades.size > 0 && triades.size < files.length;
+    boto.textContent = `Canvia'n ${nombre(triades.size)}`;
+    boto.disabled = valor === sons || !triades.size || errors.length > 0;
+    missatge.className = "missatge " + (errors.length ? "mal" : "avis");
+    missatge.textContent = errors.length ? errors.join("; ")
+      : accents(valor) !== accents(sons) ? "Compte: canvia quants accents primaris hi ha." : "";
+  }
+
+  input.addEventListener("input", () => {
+    // El mateix que normalitzar_fonetica() del servidor; no canvia la llargada.
+    const cursor = input.selectionStart;
+    input.value = input.value.replace(/g/g, "ɡ").replace(/['’]/g, "ˈ");
+    input.setSelectionRange(cursor, cursor);
+    for (const label of llista.querySelectorAll("label")) label.pintar();
+    refrescar();
+  });
+  input.addEventListener("focus", () => darrerCamp = input);
+  totes.onchange = () => {
+    for (const fila of files) totes.checked ? triades.add(fila) : triades.delete(fila);
+    pintarFiles(FILES_A_LA_VISTA);
+    refrescar();
+  };
+  boto.onclick = async () => {
+    const nou = input.value;
+    const canvis = files.filter(fila => triades.has(fila)).map(fila => ({
+      fitxer: fila.fitxer, fila: fila.fila, paraula: fila.paraula, dialecte: codi,
+      abans: fila.transcripcio, despres: despres(fila),
+    }));
+    boto.disabled = true;
+    missatge.className = "missatge";
+    missatge.textContent = "Desant…";
+    const error = await desarLot(canvis);
+    if (error) {
+      refrescar();
+      missatge.className = "missatge mal";
+      missatge.textContent = error;
+      return;
+    }
+    apuntarLot(text, opcions, codi, sons, nou, canvis);
+    cercar(text, opcions);
+  };
+  pintarFiles(FILES_A_LA_VISTA);
+  refrescar();
+  return caixa;
+}
+
+// Torna l'error, o null si s'ha desat.
+async function desarLot(canvis) {
+  try {
+    const resposta = await fetch("/api/desa-lot", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ canvis }),
+    });
+    return resposta.ok ? null : (await resposta.json()).error;
+  } catch {
+    return "El servidor no respon.";
+  }
+}
+
+function apuntarLot(text, opcions, codi, sons, nou, canvis) {
+  $("registre").hidden = false;
+  const li = document.createElement("li");
+  li.innerHTML = `<span><strong>${esc(text)}</strong> <small>(${esc(config.dialectes[codi] || codi)})</small> —
+    <span class="ipa">${sonsHtml(sons)}</span> → <span class="ipa">${sonsHtml(nou)}</span>
+    a ${nombre(canvis.length)} ${canvis.length === 1 ? "entrada" : "entrades"}<span class="missatge"></span></span>`;
+  const desfes = document.createElement("button");
+  desfes.textContent = "Desfés-ho";
+  desfes.onclick = async () => {
+    desfes.disabled = true;
+    const error = await desarLot(canvis.map(canvi => ({ ...canvi, abans: canvi.despres, despres: canvi.abans })));
+    li.querySelector(".missatge").textContent = error ? ` · ${error}` : " · desfet";
+    if (error) return desfes.disabled = false;
+    desfes.remove();
+    cercar(text, opcions);
+  };
+  li.append(desfes);
+  $("llista-registre").prepend(li);
 }
 
 // Les mateixes adreces que el web (vegeu ADRECES a js/script.js): el
@@ -728,7 +977,12 @@ for (const simbol of SIMBOLS) {
 }
 
 $("cerca").addEventListener("submit", e => { e.preventDefault(); cercar($("text").value); });
-$("cerca").addEventListener("change", refrescarFormulari);
+$("cerca").addEventListener("change", e => {
+  // Amb les lletres, "exacta" és la paraula sencera, i no sol ser el que es busca.
+  if (e.target.name === "on" && triat("on") === "lletres" && triat("mode") === "exacta")
+    document.querySelector('input[name="mode"][value="acaba"]').checked = true;
+  refrescarFormulari();
+});
 // Els botons de símbols també serveixen per escriure la cerca per fonètica.
 $("text").addEventListener("focus", () => darrerCamp = $("text"));
 

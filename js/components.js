@@ -416,7 +416,7 @@ if (checkboxContainerHTML) { checkboxContainerHTML.innerHTML = checkboxContainer
 const footer = /*html*/`
 <br>v.6.0 &copy; Marc i Ferran. Uns quants drets reservats.
 <br><br>
-<br>Si has trobat una errada o tens una suggerència, ens pots enviar un correu a:
+<br>Si has trobat una errada o tens un suggeriment, ens pots enviar un correu a:
 <br><br><a href="mailto:hola@rimador.cat">hola@rimador.cat</a>
 <button id="botoNetejarCache" style="display:none;position:fixed;bottom:70px;right:15px;" onclick="netejarIndexedDB()">🗑 Esborrar memòria cau</button>
 <br><br><br><br><br><br>

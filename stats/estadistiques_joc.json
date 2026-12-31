@@ -1,12 +1,7 @@
 {
-  "actualitzacio": "31/12/2026 00:56:04",
+  "actualitzacio": "01/01/2027 00:45:41",
   "grafics": {
     "grafic_linia_diaria": [
-      {
-        "data": "01/12",
-        "diaria": 11,
-        "illimitat": 84
-      },
       {
         "data": "02/12",
         "diaria": 14,
@@ -151,6 +146,11 @@
         "data": "30/12",
         "diaria": 6,
         "illimitat": 56
+      },
+      {
+        "data": "31/12",
+        "diaria": 2,
+        "illimitat": 1
       }
     ],
     "grafic_linia_hores": [
@@ -240,7 +240,7 @@
       },
       {
         "hora": "10:30",
-        "percentatge": 1.72
+        "percentatge": 1.71
       },
       {
         "hora": "11:00",
@@ -296,7 +296,7 @@
       },
       {
         "hora": "17:30",
-        "percentatge": 2.36
+        "percentatge": 2.38
       },
       {
         "hora": "18:00",
@@ -312,7 +312,7 @@
       },
       {
         "hora": "19:30",
-        "percentatge": 2.59
+        "percentatge": 2.6
       },
       {
         "hora": "20:00",
@@ -332,7 +332,7 @@
       },
       {
         "hora": "22:00",
-        "percentatge": 3.23
+        "percentatge": 3.22
       },
       {
         "hora": "22:30",
